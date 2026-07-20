@@ -1,0 +1,50 @@
+<script lang="ts" setup>
+import { useUploadStore } from '@/stores/upload';
+import { IconPlus } from '@iconify-prerendered/vue-tabler';
+import { ref, useTemplateRef } from 'vue';
+
+const text = ref('');
+const input = useTemplateRef('input');
+
+const uploadStore = useUploadStore();
+</script>
+
+<template>
+   <form @submit.prevent="uploadStore.addTag(text)" @click="input?.focus()">
+      <div class="tag-container">
+         <transition-group name="fade">
+            <div class="tag" v-for="(tag, idx) in uploadStore.data.tags" style="position: relative;" :key="idx" :data-title="`Удалить тег`"
+               @click.stop="uploadStore.removeTag(tag)">{{ tag }}</div>
+         </transition-group>
+      </div>
+      <div class="tag_input-container">
+         <input ref="input" type="text" style="width: 100%;" class="base" v-model="text">
+         <button v-if="text.length > 0 && uploadStore.checkUnique(text)" class="base borderless add_button" data-title="Добавить" @click.stop="uploadStore.addTag(text)">
+            <IconPlus data-icon/>
+         </button>
+      </div>
+   </form>
+</template>
+
+<style scoped>
+.tag_input-container {
+   display: flex;
+   position: relative;
+}
+
+.tag-container {
+   display: flex;
+   gap: 0.2rem;
+   flex-wrap: wrap;
+   margin-bottom: 0.2rem;
+}
+
+.add_button {
+   width: 1.75rem;
+   height: 1.75rem;
+   padding: 0;
+   position: absolute;
+   right: 0.2rem;
+   top: 0.2rem;
+}
+</style>

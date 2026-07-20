@@ -1,0 +1,12 @@
+.tag {
+   border-radius: var(--border-rad);
+   background-color: var(--color-primary);
+   color: var(--color-white);
+   font-size: small;
+   padding-block: 0.2rem;
+   padding-inline: 0.5rem;
+   cursor: pointer;
+   &:hover {
+      background-color: var(--color-secondary);
+   }
+}
