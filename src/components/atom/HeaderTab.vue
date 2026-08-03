@@ -18,6 +18,7 @@ header {
    padding-block: 0.75rem;
    height: 3rem;
    backdrop-filter: blur(0.15rem);
+   z-index: 11;
    &::after{
       content: '';
       position: absolute;

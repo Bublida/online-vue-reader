@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { IconX } from '@iconify-prerendered/vue-tabler';
-import { onClickOutside } from '@vueuse/core';
+import { onClickOutside, useScrollLock } from '@vueuse/core';
 import { useTemplateRef, watch } from 'vue';
 
 const props = defineProps<{
@@ -9,13 +9,11 @@ const props = defineProps<{
    closeButton?: boolean
 }>();
 
-watch(() => props.isOpen, (_, newV) => {
-   if(newV) {
-      document.body.style.overflow = '';
-   } else {
-      document.body.style.overflow = 'hidden';
-   }
-})
+const isLocked = useScrollLock(document.body);
+
+watch(() => props.isOpen, (newV) => {
+  isLocked.value = newV;
+}, { immediate: true });
 
 const emits = defineEmits(['close']);
 const modal = useTemplateRef('modal-window');
@@ -25,20 +23,22 @@ onClickOutside(modal, () => emits('close'))
 
 <template>
    <transition name="fade">
-      <div class="modal" v-if="isOpen">
-         <div class="modal-body block" style="box-shadow: none;" ref="modal-window">
-            <h1 class="modal-title" v-if="modalTitle">{{ modalTitle }}</h1>
-            <button v-if="closeButton" class="base borderless close-button" @click="$emit('close')">
-               <IconX data-icon/>
-            </button>
-            <slot />
-            <div class="modal-bottom">
-               <slot name="options">
-                  <button class="base" @click="$emit('close')">Закрыть</button>
-               </slot>
+      <teleport to='body'>
+         <div class="modal" v-if="isOpen">
+            <div class="modal-body block" style="box-shadow: none;" ref="modal-window">
+               <h1 class="modal-title" v-if="modalTitle">{{ modalTitle }}</h1>
+               <button v-if="closeButton" class="base borderless close-button" @click="$emit('close')">
+                  <IconX data-icon />
+               </button>
+               <slot />
+               <div class="modal-bottom">
+                  <slot name="options">
+                     <button class="base" @click="$emit('close')">Закрыть</button>
+                  </slot>
+               </div>
             </div>
          </div>
-      </div>
+      </teleport>
    </transition>
 </template>
 
@@ -50,13 +50,13 @@ onClickOutside(modal, () => emits('close'))
    align-items: center;
    justify-content: center;
    z-index: 1000;
+   backdrop-filter: blur(0.2rem);
 
    &::before {
       content: '';
       position: absolute;
       inset: 0;
       background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(0.2rem);
    }
 }
 
@@ -65,8 +65,6 @@ onClickOutside(modal, () => emits('close'))
    font-size: larger;
    margin-bottom: 1.5rem;
    font-weight: 500;
-   /* padding-inline: 1rem;
-   padding-block: 0.75rem; */
 }
 
 .modal-body {

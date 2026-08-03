@@ -3,7 +3,7 @@ import { IconHome, IconBook, IconDotsVertical, IconChevronUp, IconBrandGithub, I
 import SearchInput from '@atoms/SearchInput.vue';
 import HeaderTab from '@atoms/HeaderTab.vue';
 import { useRoute, useRouter } from 'vue-router';
-import { ref, type Component } from 'vue';
+import { type Component } from 'vue';
 import DropMenu from '@atoms/DropMenu.vue';
 import { useDark, useToggle } from '@vueuse/core';
 import ModalComponent from '@atoms/ModalComponent.vue';
@@ -19,10 +19,6 @@ const isDark = useDark();
 const toggleTheme = useToggle(isDark);
 
 const uploadStore = useUploadStore();
-
-const isUploadOpen = ref(false)
-const closeUpload = () => isUploadOpen.value = false;
-const openUpload = () => isUploadOpen.value = true;
 
 interface PageLink {
    name?: string,
@@ -74,7 +70,7 @@ const pageLinks: PageLink[] = [
          <SearchInput />
 
          <!--? Нужно ли деление на секции -->
-         <button class="base borderless" data-title="Добавить книгу" @click="openUpload">
+         <button class="base borderless" data-title="Добавить книгу" @click="uploadStore.openUpload">
             <IconPlus data-icon />
          </button>
 
@@ -93,7 +89,7 @@ const pageLinks: PageLink[] = [
       </template>
    </HeaderTab>
 
-   <ModalComponent modal-title="Добавление книги" :is-open="isUploadOpen" @close="closeUpload" close-button>
+   <ModalComponent modal-title="Добавление книги" :is-open="uploadStore.isUploadOpen" @close="uploadStore.closeUpload" close-button>
       <form class="form_add" @submit.prevent="uploadStore.handleAdd()">
          <!-- <div class="form-section"> -->
             <GhostInput v-model="uploadStore.data.title" label="Название книги" required />

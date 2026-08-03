@@ -3,5 +3,6 @@ export interface IBook {
    file: File | string,
    cover?: string,
    description?: string,
-   tags?: [string]
+   tags?: string[],
+   author?: string
 }
