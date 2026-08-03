@@ -16,6 +16,7 @@ export const useUploadStore = defineStore('upload', () => {
   })
   
   const file = shallowRef<File | undefined>();
+  const cover = shallowRef<File | undefined>();
   const possibiltyHandle = computed(() => data.title !== '' && !!file.value)
   
   const { saveFile } = useFileStorage();
@@ -59,8 +60,9 @@ export const useUploadStore = defineStore('upload', () => {
     data.description = ''
     data.tags = []
     file.value = undefined
+    cover.value = undefined
     return reserve;
   }
   
-  return { data, file, handleAdd, clear, addTag, removeTag, checkUnique, possibiltyHandle }
+  return { data, file, handleAdd, clear, addTag, removeTag, checkUnique, possibiltyHandle, cover }
 })  

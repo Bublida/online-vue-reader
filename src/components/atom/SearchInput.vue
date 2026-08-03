@@ -10,10 +10,10 @@ const clear = () => prompt.value = '';
 const router = useRouter();
 
 const search = () => {
-   if(prompt.value.length>0){
+   if (prompt.value.length > 0) {
       router.push({
          name: 'books',
-         query: { s: prompt.value }
+         query: { q: prompt.value }
       })
       clear()
    }
@@ -43,6 +43,7 @@ const search = () => {
 
 .search-container {
    position: relative;
+   margin-right: 0.25rem;
 }
 
 .search-input {

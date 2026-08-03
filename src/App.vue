@@ -1,19 +1,21 @@
 <script lang="ts" setup>
 import CustomHeader from '@molecules/CustomHeader.vue';
-
+import CustomFooter from '@atoms/CustomFooter.vue';
 
 </script>
 
 <template>
   <CustomHeader/>
   <div class="page-container">
-    <router-view></router-view>
+    <router-view/>
   </div>
   <CustomFooter/>
 </template>
 
 <style scoped>
 .page-container{
-  margin-inline: 10rem;
+  padding-inline: 10rem;
+  margin-block: 1rem;
+  min-height: 90vh;
 }
 </style>

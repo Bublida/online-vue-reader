@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { IconAsteriskSimple } from '@iconify-prerendered/vue-tabler';
+import { IconAsteriskSimple, IconX } from '@iconify-prerendered/vue-tabler';
 import { rand } from '@vueuse/core';
 import { computed, useTemplateRef, type InputHTMLAttributes, type InputTypeHTMLAttribute } from 'vue';
 
@@ -18,6 +18,8 @@ withDefaults(defineProps<{
 
 const input = useTemplateRef('input');
 const id = `ghost_input-${rand(0, 999999)}`;
+
+const clear = () => model.value = undefined;
 
 const handleFileChange = (event: Event) => {
    const target = event.target as HTMLInputElement;
@@ -46,9 +48,14 @@ const fileName = computed(() => {
             :placeholder="placeholder" v-model="(model as string)"></textarea>
          <input v-else-if="type !== 'file'" ref="input" :type="type" class="base" :id="id" :required="required"
             :disabled="disabled" :placeholder="placeholder" v-model="model">
-         <input v-else ref="input" type="file" :id="id" :required="required" :disabled="disabled" :accept="accept"
-            style="display: none;" @change="handleFileChange">
-         <button v-if="type === 'file'" class="base" @click.prevent="input?.click()">{{ fileName }}</button>
+         <div v-else class="file-container">
+            <input ref="input" type="file" :id="id" :required="required" :disabled="disabled" :accept="accept"
+               style="display: none;" @change="handleFileChange">
+            <button class="base" style="width: 100%;" @click.prevent="input?.click()">{{ fileName }}</button>
+            <button v-if="model" class="base" @click.prevent="clear">
+               <IconX data-icon />
+            </button>
+         </div>
       </slot>
    </div>
 </template>
@@ -89,5 +96,10 @@ label {
 textarea {
    resize: none;
    height: 5rem;
+}
+
+.file-container {
+   display: flex;
+   gap: 0.5rem;
 }
 </style>

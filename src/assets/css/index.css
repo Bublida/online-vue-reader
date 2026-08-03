@@ -1,13 +1,18 @@
 @import url('./variables.css');
 @import url('./transitions.css');
+@import url('./fonts.css');
 
 @import url('./components/button.css');
 @import url('./components/input.css');
 @import url('./components/form.css');
 @import url('./components/tag.css');
 
+body {
+   margin: 0;
+}
+
 *{
-   font-family: Helvetica, sans-serif;
+   font-family: 'Montserrat', Helvetica, sans-serif;
    transition: background-color 0.2s ease;
 }
 
@@ -22,7 +27,7 @@
          transform: translateX(-50%);
          width: max-content;
          background-color: var(--color-white);
-         outline: 0.05rem solid var(--color-black-smooth);
+         /* outline: 0.05rem solid var(--color-black-smooth); */
          padding: 0.25rem 0.5rem;
          border-radius: var(--border-rad);
          color: var(--color-black);

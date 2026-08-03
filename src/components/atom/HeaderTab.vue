@@ -13,9 +13,21 @@
 
 <style scoped>
 header {
-   position: static;
-   top: 1rem;
+   position: sticky;
+   top: 0;
+   padding-block: 0.75rem;
    height: 3rem;
+   backdrop-filter: blur(0.15rem);
+   &::after{
+      content: '';
+      position: absolute;
+      background-color: var(--color-black);
+      opacity: 15%;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      z-index: -1;
+   }
 }
 
 header,
@@ -33,15 +45,5 @@ header,
    align-items: center;
    height: 100%;
    padding-inline: 0.5rem;
-
-   /* &>*+*::before {
-      content: '';
-      position: absolute;
-      display: inline-block;
-      height: 1rem;
-      top: 50%;
-      transform: translateX(-1500%) translateY(-50%);
-      border-right: var(--border-base);
-   } */
 }
 </style>

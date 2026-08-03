@@ -18,7 +18,7 @@ const uploadStore = useUploadStore();
          </transition-group>
       </div>
       <div class="tag_input-container">
-         <input ref="input" type="text" style="width: 100%;" class="base" v-model="text">
+         <input ref="input" type="text" maxlength="25" style="width: 100%;" class="base" v-model="text">
          <button v-if="text.length > 0 && uploadStore.checkUnique(text)" class="base borderless add_button" data-title="Добавить" @click.stop="uploadStore.addTag(text)">
             <IconPlus data-icon/>
          </button>
@@ -37,6 +37,7 @@ const uploadStore = useUploadStore();
    gap: 0.2rem;
    flex-wrap: wrap;
    margin-bottom: 0.2rem;
+   width: 100%;
 }
 
 .add_button {

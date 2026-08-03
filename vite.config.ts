@@ -17,7 +17,8 @@ export default defineConfig({
       '@organisms': fileURLToPath(new URL('./src/components/organism', import.meta.url)),
       '@pages': fileURLToPath(new URL('./src/components/pages', import.meta.url)),
       '@stores': fileURLToPath(new URL('./src/stores', import.meta.url)),
-      '@composables': fileURLToPath(new URL('./src/composables', import.meta.url))
+      '@composables': fileURLToPath(new URL('./src/composables', import.meta.url)),
+      '@types': fileURLToPath(new URL('./src/types', import.meta.url))
     },
   },
   server: {

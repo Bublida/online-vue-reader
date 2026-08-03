@@ -3,23 +3,27 @@
    --color-secondary: #C84153;
    --color-black: #000000;
    --color-white: #FFFFFF;
+   --color-const-black: #000000;
+   --color-const-white: #FFFFFF;
    
-   --color-black-smooth: color-mix(var(--color-black), var(--color-white) 90%);
+   --color-black-smooth: color-mix(var(--color-black), var(--color-white) 85%);
 
    --border-base: 0.05rem solid var(--color-black-smooth);
    --border-rad: 0.7rem;
 
-   --shadow: 0 0 1rem var(--color-black-smooth);
+   /* --shadow: 0 0 1rem var(--color-black-smooth); */
    
    --transition: all 24ms ease-in;
-
+   
    background-color: var(--color-white);
    color: var(--color-black);
 }
 
 :root.dark {
    --color-black: #ffffff;
-   --color-white: #000000;
+   --color-white: #1e1d1d;
+
+   /* --shadow: none; */
    
    --color-black-smooth: color-mix(var(--color-black) 30%, var(--color-white));
 }

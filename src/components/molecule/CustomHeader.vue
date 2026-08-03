@@ -6,10 +6,10 @@ import { useRoute, useRouter } from 'vue-router';
 import { ref, type Component } from 'vue';
 import DropMenu from '@atoms/DropMenu.vue';
 import { useDark, useToggle } from '@vueuse/core';
-import ModalComponent from '../atom/ModalComponent.vue';
-import GhostInput from '../atom/GhostInput.vue';
-import TagInput from '../atom/TagInput.vue';
-import { useUploadStore } from '@/stores/upload.ts';
+import ModalComponent from '@atoms/ModalComponent.vue';
+import GhostInput from '@atoms/GhostInput.vue';
+import TagInput from '@atoms/TagInput.vue';
+import { useUploadStore } from '@stores/upload.ts';
 
 const route = useRoute();
 const router = useRouter();
@@ -20,7 +20,7 @@ const toggleTheme = useToggle(isDark);
 
 const uploadStore = useUploadStore();
 
-const isUploadOpen = ref(true)
+const isUploadOpen = ref(false)
 const closeUpload = () => isUploadOpen.value = false;
 const openUpload = () => isUploadOpen.value = true;
 
@@ -66,7 +66,7 @@ const pageLinks: PageLink[] = [
    <HeaderTab>
       <template #main>
          <button v-for="(link, idx) in pageLinks" :key="idx" class="base" :data-title="link.title"
-            @click="handleEvent(link)" :class="{ 'outline': route.name === link.name }">
+            @click="handleEvent(link)" :selected="route.name === link.name" :class="{ 'outline': route.name === link.name }">
             <component :is="link.component" data-icon />
          </button>
       </template>
@@ -74,7 +74,9 @@ const pageLinks: PageLink[] = [
          <SearchInput />
 
          <!--? Нужно ли деление на секции -->
-         <button class="base borderless" data-title="Добавить книгу" @click="openUpload"><IconPlus data-icon/></button>         
+         <button class="base borderless" data-title="Добавить книгу" @click="openUpload">
+            <IconPlus data-icon />
+         </button>
 
          <DropMenu :is-open="isSettingsOpen" @toggle="toggleSettings()">
             <button class="base borderless" :data-title="isSettingsOpen ? undefined : 'Настройки'"
@@ -92,18 +94,27 @@ const pageLinks: PageLink[] = [
    </HeaderTab>
 
    <ModalComponent modal-title="Добавление книги" :is-open="isUploadOpen" @close="closeUpload" close-button>
-      <form class="base" @submit.prevent="uploadStore.handleAdd()">
-         
-         <GhostInput v-model="uploadStore.data.title" label="Название книги" required/>
-         <GhostInput v-model="uploadStore.data.description" type="textarea" label="Описание книги"/>
-         <GhostInput v-model="uploadStore.file" type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf" required/>
-         <GhostInput label="Теги">
-            <TagInput style="width: 20rem;" />
-         </GhostInput>
-         
+      <form class="form_add" @submit.prevent="uploadStore.handleAdd()">
+         <!-- <div class="form-section"> -->
+            <GhostInput v-model="uploadStore.data.title" label="Название книги" required />
+            <GhostInput v-model="uploadStore.file" type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf" required />
+            <GhostInput v-model="uploadStore.data.description" type="textarea" label="Описание книги" />
+            <GhostInput label="Теги">
+               <TagInput style="width: 20rem;" />
+            </GhostInput>
+            <GhostInput label="Обложка книги" v-model="uploadStore.cover" type="file" accept="image/*"/>
       </form>
       <template #options>
-         <button class="base prime" @click="uploadStore.handleAdd()" :disabled="!uploadStore.possibiltyHandle">Добавить</button>
+         <button class="base prime" @click="uploadStore.handleAdd()"
+            :disabled="!uploadStore.possibiltyHandle">Добавить</button>
       </template>
    </ModalComponent>
 </template>
+
+<style scoped>
+.form_add {
+   display: flex;
+   flex-direction: column;
+   gap: 0.5rem;
+}
+</style>

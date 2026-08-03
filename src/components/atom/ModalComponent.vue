@@ -1,13 +1,21 @@
 <script lang="ts" setup>
 import { IconX } from '@iconify-prerendered/vue-tabler';
 import { onClickOutside } from '@vueuse/core';
-import { useTemplateRef } from 'vue';
+import { useTemplateRef, watch } from 'vue';
 
-defineProps<{
+const props = defineProps<{
    isOpen: boolean,
    modalTitle?: string
    closeButton?: boolean
 }>();
+
+watch(() => props.isOpen, (_, newV) => {
+   if(newV) {
+      document.body.style.overflow = '';
+   } else {
+      document.body.style.overflow = 'hidden';
+   }
+})
 
 const emits = defineEmits(['close']);
 const modal = useTemplateRef('modal-window');
@@ -21,7 +29,7 @@ onClickOutside(modal, () => emits('close'))
          <div class="modal-body block" style="box-shadow: none;" ref="modal-window">
             <h1 class="modal-title" v-if="modalTitle">{{ modalTitle }}</h1>
             <button v-if="closeButton" class="base borderless close-button" @click="$emit('close')">
-               <icon-x data-icon/>
+               <IconX data-icon/>
             </button>
             <slot />
             <div class="modal-bottom">
@@ -55,7 +63,7 @@ onClickOutside(modal, () => emits('close'))
 .modal-title {
    margin: 0;
    font-size: larger;
-   margin-bottom: 2.5rem;
+   margin-bottom: 1.5rem;
    font-weight: 500;
    /* padding-inline: 1rem;
    padding-block: 0.75rem; */

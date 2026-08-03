@@ -2,8 +2,13 @@
 </script>
 
 <template>
-   <footer></footer>
+   <footer>
+      тут всякое
+   </footer>
 </template>
 
 <style scoped>
+footer {
+
+}
 </style>

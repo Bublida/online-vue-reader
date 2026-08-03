@@ -37,18 +37,14 @@ onClickOutside(menuRef, () => {
    position: absolute;
    display: grid;
    grid-template-rows: repeat(2, auto);
-   top: 150%;
-   left: -50%;
+   top: 130%;
+   left: -60%;
    width: fit-content;
 
    &::before {
       content: none;
    }
 }
-
-/* .drop_menu-arrow {
-
-} */
 
 .drop_menu-options {
    padding-inline: 0.5rem;
