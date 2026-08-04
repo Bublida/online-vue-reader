@@ -17,17 +17,20 @@ header {
    top: 0;
    padding-block: 0.75rem;
    height: 3rem;
-   backdrop-filter: blur(0.15rem);
+   backdrop-filter: blur(0.35rem);
    z-index: 11;
    &::after{
       content: '';
       position: absolute;
-      background-color: var(--color-black);
-      opacity: 15%;
+      opacity: 20%;
       width: 100%;
       height: 100%;
       top: 0;
       z-index: -1;
+      background: radial-gradient(var(--color-black) 50%, transparent 60%);
+      background-size: 5px 5px;
+      background-position: center;
+      background-repeat: repeat;
    }
 }
 
@@ -45,6 +48,6 @@ header,
    justify-items: center;
    align-items: center;
    height: 100%;
-   padding-inline: 0.5rem;
+   padding-inline: 0.4rem;
 }
 </style>

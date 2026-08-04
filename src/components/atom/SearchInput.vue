@@ -23,8 +23,8 @@ const search = () => {
 <template>
    <div class="tab-container">
       <form class="search-container" @submit.prevent="search" id="search-tab">
-         <input type="text" class="base search-input" placeholder="Поиск по книгам" v-model="prompt">
-         <button v-if="prompt.length > 0" type="reset" class="base borderless paddingless clear-btn" @click="clear"
+         <input type="text" class="base search-input border border-sm" placeholder="Поиск по книгам" v-model="prompt">
+         <button v-if="prompt.length > 0" type="reset" class="base borderless paddingless clear-btn" style="padding: 0.3rem;"  @click="clear"
             data-title="Очистить ввод">
             <IconX data-icon />
          </button>

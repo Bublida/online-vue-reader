@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { IconHome, IconBook, IconDotsVertical, IconChevronUp, IconBrandGithub, IconPlus } from '@iconify-prerendered/vue-tabler';
+import { IconHome, IconBook, IconDotsVertical, IconChevronUp, IconBrandGithub, IconPlus, IconSun, IconMoon } from '@iconify-prerendered/vue-tabler';
 import SearchInput from '@atoms/SearchInput.vue';
 import HeaderTab from '@atoms/HeaderTab.vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -74,15 +74,19 @@ const pageLinks: PageLink[] = [
             <IconPlus data-icon />
          </button>
 
-         <DropMenu :is-open="isSettingsOpen" @toggle="toggleSettings()">
+         <DropMenu :is-open="isSettingsOpen" @toggle="toggleSettings()" align="bottom-left">
             <button class="base borderless" :data-title="isSettingsOpen ? undefined : 'Настройки'"
                @click="toggleSettings()">
                <IconChevronUp v-if="isSettingsOpen" data-icon />
                <IconDotsVertical v-else data-icon />
             </button>
             <template #options>
-               <button class="base borderless start" @click="toggleTheme()">
-                  Тема
+               <button class="base borderless start wide" @click="toggleTheme()">
+                  <transition name="clock" mode="out-in">
+                    <IconMoon v-if="isDark" class="icon"/>
+                    <IconSun v-else class="icon"/>
+                  </transition>
+                  Сменить тему
                </button>
             </template>
          </DropMenu>
@@ -91,14 +95,13 @@ const pageLinks: PageLink[] = [
 
    <ModalComponent modal-title="Добавление книги" :is-open="uploadStore.isUploadOpen" @close="uploadStore.closeUpload" close-button>
       <form class="form_add" @submit.prevent="uploadStore.handleAdd()">
-         <!-- <div class="form-section"> -->
             <GhostInput v-model="uploadStore.data.title" label="Название книги" required />
             <GhostInput v-model="uploadStore.file" type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf" required />
             <GhostInput v-model="uploadStore.data.description" type="textarea" label="Описание книги" />
             <GhostInput label="Теги">
-               <TagInput style="width: 20rem;" />
+               <TagInput style="width: 100%;" />
             </GhostInput>
-            <GhostInput label="Обложка книги" v-model="uploadStore.cover" type="file" accept="image/*"/>
+            <GhostInput label="Обложка книги" v-model="uploadStore.cover" type="file-url" accept="image/*"/>
       </form>
       <template #options>
          <button class="base prime" @click="uploadStore.handleAdd()"

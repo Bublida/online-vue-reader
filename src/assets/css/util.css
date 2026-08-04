@@ -1,0 +1,28 @@
+.border {
+  border: var(--border-base);
+  border-radius: var(--border-rad);
+  background-color: var(--color-white);
+  & > &,
+  & > .block,
+  .block > &,
+  & > button.base,
+  & > * > button.base {
+    border-radius: calc(var(--border-rad) / 2);
+  }
+  &.border-sm {
+    border-radius: calc(var(--border-rad) / 2);
+  }
+}
+
+.shadow {
+  box-shadow: var(--shadow);
+}
+
+.block {
+  border: var(--border-base);
+  border-radius: var(--border-rad);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+
+  padding: 0.75rem;
+}

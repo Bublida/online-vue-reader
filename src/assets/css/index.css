@@ -1,6 +1,7 @@
 @import url('./variables.css');
 @import url('./transitions.css');
 @import url('./fonts.css');
+@import url('./util.css');
 
 @import url('./components/button.css');
 @import url('./components/input.css');
@@ -17,20 +18,25 @@ body {
 }
 
 *[data-title] {
-   &:hover {
-      &::after {
-         content: attr(data-title);
-         z-index: 1000000;
-         position: absolute;
-         top: calc(100% + 0.5rem);
-         left: 50%;
-         transform: translateX(-50%);
-         width: max-content;
-         background-color: var(--color-white);
-         /* outline: 0.05rem solid var(--color-black-smooth); */
-         padding: 0.25rem 0.5rem;
-         border-radius: var(--border-rad);
-         color: var(--color-black);
-      }
-   }
+  position: relative;
+
+  &:hover {
+    z-index: 99999;
+
+    &::after {
+      content: attr(data-title);
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      background-color: color-mix(var(--color-white) 60%, transparent);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--border-rad);
+      color: var(--color-black);
+      writing-mode: initial;
+      z-index: 1;
+      pointer-events: none;
+    }
+  }
 }

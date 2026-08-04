@@ -1,48 +1,31 @@
 :root {
-   --color-primary: #FF7D00;
-   --color-secondary: #C84153;
-   --color-black: #000000;
-   --color-white: #FFFFFF;
-   --color-const-black: #000000;
-   --color-const-white: #FFFFFF;
-   
-   --color-black-smooth: color-mix(var(--color-black), var(--color-white) 85%);
+  --color-primary: #ff7d00;
+  --color-secondary: #c84153;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-const-black: #000000;
+  --color-const-white: #ffffff;
 
-   --border-base: 0.05rem solid var(--color-black-smooth);
-   --border-rad: 0.7rem;
+  --color-black-smooth: color-mix(var(--color-black), var(--color-white) 85%);
 
-   /* --shadow: 0 0 1rem var(--color-black-smooth); */
-   
-   --transition: all 24ms ease-in;
-   
-   background-color: var(--color-white);
-   color: var(--color-black);
+  --border-base: 0.05rem solid var(--color-black-smooth);
+  --border-rad: 0.75rem;
+
+  /* --shadow: 0 0 1rem var(--color-black-smooth); */
+
+  --transition: all 24ms ease-in;
+
+  --page-padding: 10rem;
+
+  background-color: var(--color-white);
+  color: var(--color-black);
 }
 
 :root.dark {
-   --color-black: #ffffff;
-   --color-white: #1e1d1d;
+  --color-black: #ffffff;
+  --color-white: #1e1d1d;
 
-   /* --shadow: none; */
-   
-   --color-black-smooth: color-mix(var(--color-black) 30%, var(--color-white));
-}
+  /* --shadow: none; */
 
-.border {
-   border: var(--border-base);
-   border-radius: var(--border-rad);
-   background-color: var(--color-white);
-}
-
-.shadow {
-   box-shadow: var(--shadow);
-}
-
-.block {
-   border: var(--border-base);
-   border-radius: var(--border-rad);
-   background-color: var(--color-white);
-   box-shadow: var(--shadow);
-
-   padding: 0.5rem 0.75rem;
+  --color-black-smooth: color-mix(var(--color-black) 30%, var(--color-white));
 }

@@ -7,7 +7,7 @@ const books: IBook[] = [
   {
     title: "1984",
     file: "",
-    cover: "https://images.unsplash.com/photo-1535905557558-afc4877a26fc?w=300&h=450&fit=crop",
+    cover: "https://content.img-gorod.ru/pim/products/images/2b/5d/0199ea1b-a726-7c8b-a53b-e78de4f12b5d.jpg",
     description: "Антиутопический роман Джорджа Оруэлла о тоталитарном обществе",
     tags: ["антиутопия", "классика", "политика"],
     author: "Джордж Оруэлл"
@@ -15,7 +15,7 @@ const books: IBook[] = [
   {
     title: "Мастер и Маргарита",
     file: "",
-    cover: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=450&fit=crop",
+    cover: "https://avatars.mds.yandex.net/get-mpic/18915971/2a0000019d92143fcd0ee9185bf2f6e0193f/orig",
     description: "Роман Михаила Булгакова о дьяволе, посетившем Москву",
     tags: ["классика", "фантастика", "роман"],
     author: "Михаил Булгаков"
@@ -23,7 +23,7 @@ const books: IBook[] = [
   {
     title: "451 градус по Фаренгейту",
     file: "",
-    cover: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=250&h=400&fit=crop",
+    cover: "https://i.pinimg.com/originals/1d/a5/9c/1da59c03ce0897f2d49365ad56c1d5e6.jpg?nii=t",
     description: "Рэй Брэдбери о мире, где книги запрещены",
     tags: ["антиутопия", "классика"],
     author: "Рэй Брэдбери"
@@ -31,7 +31,7 @@ const books: IBook[] = [
   {
     title: "Алхимик",
     file: "",
-    cover: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=280&h=420&fit=crop",
+    cover: "https://static.onlinetrade.ru/img/items/b/kniga_alkhimik_koelo_p_1652282370_1.jpg",
     description: "Притча Пауло Коэльо о поиске своей судьбы",
     tags: undefined,
     author: "Пауло Коэльо"
@@ -46,7 +46,7 @@ const books: IBook[] = [
   {
     title: "Сто лет одиночества",
     file: "",
-    cover: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=300&h=450&fit=crop",
+    cover: "https://content.img-gorod.ru/pim/products/images/d4/d9/0199eab7-e583-7372-9fac-b837fa05d4d9.jpg",
     description: "Магический реализм Габриэля Гарсиа Маркеса",
     tags: ["магический реализм", "классика", "семейная сага"],
     author: "Габриэль Гарсиа Маркес"
@@ -54,14 +54,14 @@ const books: IBook[] = [
   {
     title: "Портрет Дориана Грея",
     file: "",
-    cover: "https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=270&h=410&fit=crop",
+    cover: "https://ndc.book24.ru/resize/820x1180/pim/products/images/bd/b1/018ed6c2-1aca-7843-8a27-66da88cdbdb1.jpg",
     tags: ["классика", "философия"],
     author: "Оскар Уайльд"
   },
   {
     title: "Убить пересмешника",
     file: "",
-    cover: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=290&h=430&fit=crop",
+    cover: "https://content.img-gorod.ru/pim/products/images/28/f7/0197009a-018a-7327-870f-fec3ef3f28f7.jpg",
     description: "Роман Харпер Ли о расовой несправедливости",
     tags: ["классика", "драма"],
     author: "Харпер Ли"
@@ -69,7 +69,7 @@ const books: IBook[] = [
   {
     title: "Властелин колец",
     file: "",
-    cover: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=320&h=480&fit=crop",
+    cover: "https://s2.stc.all.kpcdn.net/putevoditel/projectid_534672/images/tild3430-6431-4531-a431-366235386439__14.jpg",
     description: "Эпическое фэнтези Дж. Р. Р. Толкина",
     tags: ["фэнтези", "эпос", "приключения", "классика"],
     author: "Дж. Р. Р. Толкин"
@@ -84,7 +84,7 @@ const books: IBook[] = [
   {
     title: "Фауст",
     file: "",
-    cover: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=260&h=400&fit=crop",
+    cover: "https://avatars.mds.yandex.net/get-mpic/14775361/2a000001988cd59472460bc7e54213838c91/orig",
     description: "Трагедия Иоганна Вольфганга фон Гёте",
     tags: ["классика", "драма", "философия"],
     author: "Иоганн Вольфганг фон Гёте"
@@ -92,7 +92,7 @@ const books: IBook[] = [
   {
     title: "Братья Карамазовы",
     file: "",
-    cover: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=310&h=460&fit=crop",
+    cover: "https://avatars.mds.yandex.net/get-mpic/4011308/img_id1033747665466795737.jpeg/orig",
     description: "Философский роман Фёдора Достоевского",
     tags: ["классика", "философия", "роман"],
     author: "Фёдор Достоевский"
@@ -100,7 +100,7 @@ const books: IBook[] = [
   {
     title: "Преступление и наказание",
     file: "",
-    cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=450&fit=crop",
+    cover: "https://content.img-gorod.ru/pim/products/images/cc/b2/018f5cde-05ff-7ae4-a522-01318deeccb2.jpg",
     description: "Психологический роман Фёдора Достоевского",
     tags: undefined,
     author: "Фёдор Достоевский"
@@ -108,7 +108,7 @@ const books: IBook[] = [
   {
     title: "Война и мир",
     file: "",
-    cover: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=450&fit=crop",
+    cover: "https://str-cnt-pub.stroki.mts.ru/str-cnt/content-soyuz/TextBook/Cover/soyuz_9785604916889_9785604916889_large.jpg",
     description: "Эпопея Льва Толстого о войне 1812 года",
     tags: ["история", "роман", "война", "классика"],
     author: "Лев Толстой"
@@ -116,7 +116,7 @@ const books: IBook[] = [
   {
     title: "Гарри Поттер и философский камень",
     file: "",
-    cover: "https://images.unsplash.com/photo-1618666012174-83b441c0bc76?w=300&h=450&fit=crop",
+    cover: "https://upload.wikimedia.org/wikipedia/ru/b/b4/Harry_Potter_and_the_Philosopher%27s_Stone_—_movie.jpg",
     description: "Первая книга серии о юном волшебнике",
     tags: ["фэнтези", "молодёжная литература"],
     author: "Джоан Роулинг"
@@ -124,15 +124,15 @@ const books: IBook[] = [
   {
     title: "Дюна",
     file: "",
-    cover: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=300&h=450&fit=crop",
+    cover: "https://images.cybersport.ru/images/as-is/plain/f9/f96851fd-0a62-40b8-9739-f3ad40669a54.jpg@jpg",
     description: "Научно-фантастический роман Фрэнка Герберта",
-    tags: ["научная фантастика", "космос", "политика", "экология"],
+    tags: ["научная фантастика", "космос", "политика"],
     author: "Фрэнк Герберт"
   },
   {
     title: "Автостопом по галактике",
     file: "",
-    cover: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&h=450&fit=crop",
+    cover: "https://avatars.mds.yandex.net/get-mpic/5173454/img_id6622612695195363911.jpeg/orig",
     description: "Юмористическая научная фантастика Дугласа Адамса",
     tags: ["юмор", "фантастика", "космос"],
     author: "Дуглас Адамс"

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { IconAsteriskSimple, IconX } from '@iconify-prerendered/vue-tabler';
+import { IconAsteriskSimple, IconX, IconUpload } from '@iconify-prerendered/vue-tabler';
 import { rand } from '@vueuse/core';
 import { computed, useTemplateRef, type InputHTMLAttributes, type InputTypeHTMLAttribute } from 'vue';
 
@@ -10,7 +10,7 @@ withDefaults(defineProps<{
    required?: boolean
    disabled?: boolean
    placeholder?: string
-   type?: InputTypeHTMLAttribute | 'textarea'
+   type?: InputTypeHTMLAttribute | 'textarea' | 'file-url'
    accept?: InputHTMLAttributes['accept']
 }>(), {
    type: 'text',
@@ -46,14 +46,18 @@ const fileName = computed(() => {
       <slot :id="id">
          <textarea v-if="type === 'textarea'" class="base" :id="id" :required="required" :disabled="disabled"
             :placeholder="placeholder" v-model="(model as string)"></textarea>
-         <input v-else-if="type !== 'file'" ref="input" :type="type" class="base" :id="id" :required="required"
+         <input v-else-if="type !== 'file' && type !== 'file-url'" ref="input" :type="type" class="base" :id="id" :required="required"
             :disabled="disabled" :placeholder="placeholder" v-model="model">
          <div v-else class="file-container">
             <input ref="input" type="file" :id="id" :required="required" :disabled="disabled" :accept="accept"
                style="display: none;" @change="handleFileChange">
-            <button class="base" style="width: 100%;" @click.prevent="input?.click()">{{ fileName }}</button>
-            <button v-if="model" class="base" @click.prevent="clear">
-               <IconX data-icon />
+               <button v-if="typeof model !== 'string' || !model" class="base" style="width: 100%;" @click.prevent="input?.click()">
+                <IconUpload class="icon"/>
+                {{ fileName }}
+              </button>
+               <input v-if="type === 'file-url' && (typeof model === 'string' || !model)" v-model="(model as string)" style="width: 100%;" class="base" type="text" :required="required" :disabled="disabled" placeholder="https://...">
+            <button v-if="model" class="base" @click.prevent="clear" data-title="Очистить">
+               <IconX data-icon="xsm" />
             </button>
          </div>
       </slot>
@@ -100,6 +104,6 @@ textarea {
 
 .file-container {
    display: flex;
-   gap: 0.5rem;
+   gap: 0.2rem;
 }
 </style>

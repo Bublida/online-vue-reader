@@ -1,12 +1,32 @@
 .tag {
-   border-radius: var(--border-rad);
-   background-color: var(--color-primary);
-   color: var(--color-white);
-   font-size: small;
-   padding-block: 0.2rem;
-   padding-inline: 0.5rem;
-   cursor: pointer;
-   &:not(.noaction):hover {
+  border-radius: var(--border-rad);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: var(--border-base);
+  border-color: transparent;
+  font-size: small;
+  padding-block: 0.2rem;
+  padding-inline: 0.5rem;
+  cursor: pointer;
+  &:not(.noaction){
+    &:hover {
       background-color: var(--color-secondary);
-   }
+      color: var(--color-white);
+    }
+    &:active {
+      scale: 95%;
+    }
+  }
+}
+
+:root.dark {
+  .tag {
+    background-color: var(--color-white);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    &:not(.noaction):hover {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
+  }
 }
