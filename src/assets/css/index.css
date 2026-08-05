@@ -30,7 +30,7 @@ body {
       left: 50%;
       transform: translateX(-50%);
       width: max-content;
-      background-color: color-mix(var(--color-white) 60%, transparent);
+      background-color: color-mix(var(--color-white) 70%, transparent);
       padding: 0.25rem 0.5rem;
       border-radius: var(--border-rad);
       color: var(--color-black);

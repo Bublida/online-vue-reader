@@ -16,6 +16,8 @@ import { ref } from 'vue'
 import DropMenu from '@atoms/DropMenu.vue'
 import { useToggle } from '@vueuse/core'
 import onEscapeKey from '@composables/onEscapeKey'
+import { useRouter } from 'vue-router'
+import { useSearchStore } from '@/stores/search-params'
 
 defineProps<{
   data: IBook
@@ -31,6 +33,8 @@ const openEdit = () => (editOpen.value = true)
 const [favourite, toggleFavourite] = useToggle(false)
 
 const [optionsOpen, optionsToggle] = useToggle(false)
+
+const search = useSearchStore();
 
 onEscapeKey(() => emits('close'))
 </script>
@@ -100,13 +104,14 @@ onEscapeKey(() => emits('close'))
           style="width: fit-content"
           :key="idx"
           :data-title="`Поиск по '${tag}'`"
+          @click="search.addTag(tag)"
         >
           {{ tag }}
         </div>
       </div>
     </div>
 
-    <button class="base prime" style="writing-mode: vertical-rl;" data-title="Читать">
+    <button class="base prime" style="writing-mode: vertical-rl" data-title="Читать">
       <IconBook class="icon" />
       Читать
     </button>

@@ -1,30 +1,24 @@
 <script lang="ts" setup>
+import { useSearchStore } from '@/stores/search-params';
 import { IconSearch, IconX } from '@iconify-prerendered/vue-tabler';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
-const prompt = ref('');
+// const prompt = ref('');
 
-const clear = () => prompt.value = '';
+// const clear = () => prompt.value = '';
 
 const router = useRouter();
 
-const search = () => {
-   if (prompt.value.length > 0) {
-      router.push({
-         name: 'books',
-         query: { q: prompt.value }
-      })
-      clear()
-   }
-}
+const search = useSearchStore();
+
 </script>
 
 <template>
    <div class="tab-container">
-      <form class="search-container" @submit.prevent="search" id="search-tab">
-         <input type="text" class="base search-input border border-sm" placeholder="Поиск по книгам" v-model="prompt">
-         <button v-if="prompt.length > 0" type="reset" class="base borderless paddingless clear-btn" style="padding: 0.3rem;"  @click="clear"
+      <form class="search-container" @submit.prevent="search.search()" id="search-tab">
+         <input type="text" class="base search-input border border-sm" placeholder="Поиск по книгам" v-model="search.query">
+         <button v-if="search.query.length > 0" type="reset" class="base borderless paddingless clear-btn" style="padding: 0.3rem;"  @click="search.clear('query')"
             data-title="Очистить ввод">
             <IconX data-icon />
          </button>
