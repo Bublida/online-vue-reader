@@ -6,12 +6,12 @@
   --color-const-black: #000000;
   --color-const-white: #ffffff;
 
-  --color-black-smooth: color-mix(var(--color-black), var(--color-white) 85%);
+  --color-black-smooth: color-mix(var(--color-black), var(--color-white) 80%);
 
   --border-base: 0.05rem solid var(--color-black-smooth);
   --border-rad: 0.75rem;
 
-  /* --shadow: 0 0 1rem var(--color-black-smooth); */
+  --shadow: 0 0 1rem var(--color-black-smooth);
 
   --transition: all 24ms ease-in;
 
@@ -25,7 +25,7 @@
   --color-black: #ffffff;
   --color-white: #1e1d1d;
 
-  /* --shadow: none; */
+  --shadow: none;
 
   --color-black-smooth: color-mix(var(--color-black) 30%, var(--color-white));
 }

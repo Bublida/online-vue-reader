@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import CustomHeader from '@molecules/CustomHeader.vue'
 import CustomFooter from '@atoms/CustomFooter.vue'
+import ConfirmModal from '@molecules/ConfirmModal.vue';
 </script>
 
 <template>
@@ -9,6 +10,8 @@ import CustomFooter from '@atoms/CustomFooter.vue'
     <router-view/>
   </div>
   <CustomFooter />
+
+  <ConfirmModal/>
 </template>
 
 <style scoped>

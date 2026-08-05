@@ -133,9 +133,12 @@ button.base,
       &[data-icon="lg"] { font-size: xx-large; }
    }
 
-   &:has(>[data-icon]) {
+   &:has(>[data-icon]:only-child) {
     padding: 0.6rem;
+    aspect-ratio: 1 / 1
    }
+
+
 
    &:has(>.icon) {
       display: grid;

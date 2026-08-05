@@ -16,8 +16,8 @@ import { ref } from 'vue'
 import DropMenu from '@atoms/DropMenu.vue'
 import { useToggle } from '@vueuse/core'
 import onEscapeKey from '@composables/onEscapeKey'
-import { useRouter } from 'vue-router'
 import { useSearchStore } from '@/stores/search-params'
+import { confirm } from '@stores/confirm'
 
 defineProps<{
   data: IBook
@@ -36,6 +36,16 @@ const [optionsOpen, optionsToggle] = useToggle(false)
 
 const search = useSearchStore();
 
+const confirmDelete = async () => {
+  const ok = await confirm({
+    title: "Удаление",
+    text: "Вы действительно хотите удалить книгу?",
+    actions: { ok: "Удалить" }
+  })
+
+  console.log(ok)
+}
+
 onEscapeKey(() => emits('close'))
 </script>
 
@@ -46,6 +56,7 @@ onEscapeKey(() => emits('close'))
       :src="data.cover"
       :alt="`Обложка книги '${data.title}'`"
       class="pop-cover border"
+      loading="lazy"
     />
     <div class="pop-title_container">
       <h3 class="pop-title">{{ data.title }}</h3>
@@ -72,7 +83,7 @@ onEscapeKey(() => emits('close'))
             <IconRestore class="icon" />
             Сбросить прогресс
           </button>
-          <button class="base danger borderless wide start">
+          <button class="base danger borderless wide start" @click="confirmDelete">
             <IconTrash class="icon" />
             Удалить
           </button>

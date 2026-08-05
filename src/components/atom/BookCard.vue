@@ -26,6 +26,7 @@ onClickOutside(popRef, () => {
         :src="data.cover"
         :alt="`Обложка книги '${data.title}'`"
         class="cover"
+        loading="lazy"
       />
       <div class="title-overlay">
         <div class="title-wrapper">

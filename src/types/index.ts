@@ -6,3 +6,9 @@ export interface IBook {
    tags?: string[],
    author?: string
 }
+
+export interface IConfirm {
+   title?: string,
+   text?: string,
+   actions: { ok?: string, cancel?: string } 
+}

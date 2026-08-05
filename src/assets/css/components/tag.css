@@ -8,6 +8,7 @@
   padding-block: 0.2rem;
   padding-inline: 0.5rem;
   cursor: pointer;
+  user-select: none;
   &:not(.noaction){
     &:hover {
       background-color: var(--color-secondary);

@@ -33,7 +33,7 @@ export const useSearchStore = defineStore('search', () => {
         break
       case 'tags':
         {
-          if (tag && Array.isArray(tags) && tags.length > 0) {
+          if (tag && Array.isArray(tags) && tags.value && tags.value.length > 0) {
             tags.value = tags.value?.filter((t) => t !== tag)
           } else {
             tags.value = undefined
@@ -51,7 +51,7 @@ export const useSearchStore = defineStore('search', () => {
 
   const addTag = (tag: string) => {
     if (checkUnique(tag) && existed()) {
-      tags.value?.push(tag)
+      tags.value = [...(tags.value as string[]), tag]
     }
   }
 

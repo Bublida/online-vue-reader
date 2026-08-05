@@ -4,7 +4,6 @@ import { useUploadStore } from '@stores/upload';
 import type { IBook } from '@/types';
 import BookCard from '@atoms/BookCard.vue';
 import { IconPlus } from '@iconify-prerendered/vue-tabler';
-import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 
 const books: IBook[] = [
@@ -147,9 +146,6 @@ const route = useRoute()
 
 const search = useSearchStore();
 
-const filteredBooks = computed(() => {
-  return books.filter(b => b.title.toLowerCase().includes((route.query.q as string).toLowerCase() ?? ''));
-})
 </script>
 
 <template>
@@ -169,7 +165,7 @@ const filteredBooks = computed(() => {
       </div>
       <div class="book-container">
         <transition-group name="fade">
-          <BookCard v-for="(book, index) in filteredBooks" :key="index" :data="book" />
+          <BookCard v-for="(book, index) in books" :key="index" :data="book" />
         </transition-group>
         <button @click="useUploadStore().openUpload" class="base borderless" style="width: 4rem;" data-title="Добавить книгу">
               <IconPlus data-icon="md"/>
@@ -188,7 +184,10 @@ const filteredBooks = computed(() => {
 .head-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.2rem;
   align-items: center;
+  h1 {
+    margin-right: 0.5rem;
+  }
 }
 </style>

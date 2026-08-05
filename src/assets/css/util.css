@@ -6,7 +6,8 @@
   & > .block,
   .block > &,
   & > button.base,
-  & > * > button.base {
+  & > * > button.base,
+  & > * > * > button.base {
     border-radius: calc(var(--border-rad) / 2);
   }
   &.border-sm {
@@ -38,7 +39,7 @@
       height: 100%;
       top: 0;
       z-index: -1;
-      background: radial-gradient(var(--color-black) 50%, transparent 60%);
+      background: radial-gradient(var(--color-black) 50%, var(--color-white) 60%);
       background-size: 5px 5px;
       background-position: center;
       background-repeat: repeat;

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import {
-  IconHome,
+  IconHome2,
   IconBook,
   IconDotsVertical,
   IconChevronUp,
@@ -52,7 +52,7 @@ const pageLinks: PageLink[] = [
   {
     name: 'dashboard',
     title: 'Главная страница',
-    component: IconHome,
+    component: IconHome2,
   },
   {
     name: 'books',
@@ -69,16 +69,16 @@ const pageLinks: PageLink[] = [
 
 <template>
   <HeaderTab>
+    <template #before>
+      <h1 class="logotype" data-title="Перейти на главную">
+        <router-link :to="{ name: 'dashboard' }">
+          точка.
+        </router-link>
+      </h1>
+    </template>
     <template #main>
-      <button
-      v-for="(link, idx) in pageLinks"
-        :key="idx"
-        class="base"
-        :data-title="link.title"
-        @click="handleEvent(link)"
-        :selected="route.name === link.name"
-        :class="{ outline: route.name === link.name }"
-      >
+      <button v-for="(link, idx) in pageLinks" :key="idx" class="base" :data-title="link.title"
+        @click="handleEvent(link)" :selected="route.name === link.name" :class="{ outline: route.name === link.name }">
         <component :is="link.component" data-icon />
       </button>
     </template>
@@ -91,11 +91,8 @@ const pageLinks: PageLink[] = [
       </button>
 
       <DropMenu :is-open="isSettingsOpen" @toggle="toggleSettings()" align="bottom-left">
-        <button
-          class="base borderless"
-          :data-title="isSettingsOpen ? undefined : 'Настройки'"
-          @click="toggleSettings()"
-        >
+        <button class="base borderless" :data-title="isSettingsOpen ? undefined : 'Настройки'"
+          @click="toggleSettings()">
           <IconChevronUp v-if="isSettingsOpen" data-icon />
           <IconDotsVertical v-else data-icon />
         </button>
@@ -112,38 +109,20 @@ const pageLinks: PageLink[] = [
     </template>
   </HeaderTab>
 
-  <ModalComponent
-    modal-title="Добавление книги"
-    :is-open="uploadStore.isUploadOpen"
-    @close="uploadStore.closeUpload"
-    close-button
-  >
+  <ModalComponent modal-title="Добавление книги" :is-open="uploadStore.isUploadOpen" @close="uploadStore.closeUpload"
+    close-button>
     <form class="form_add" @submit.prevent="uploadStore.handleAdd()">
       <GhostInput v-model="uploadStore.data.title" label="Название книги" required />
-      <GhostInput
-        v-model="uploadStore.file"
-        type="file"
-        label="Файл книги"
-        accept=".md,.epub,.fb2,.txt,.pdf"
-        required
-      />
+      <GhostInput v-model="uploadStore.file" type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf"
+        required />
       <GhostInput v-model="uploadStore.data.description" type="textarea" label="Описание книги" />
       <GhostInput label="Теги">
         <TagInput style="width: 100%" />
       </GhostInput>
-      <GhostInput
-        label="Обложка книги"
-        v-model="uploadStore.cover"
-        type="file-url"
-        accept="image/*"
-      />
+      <GhostInput label="Обложка книги" v-model="uploadStore.cover" type="file-url" accept="image/*" />
     </form>
     <template #options>
-      <button
-        class="base prime"
-        @click="uploadStore.handleAdd()"
-        :disabled="!uploadStore.possibiltyHandle"
-      >
+      <button class="base prime" @click="uploadStore.handleAdd()" :disabled="!uploadStore.possibiltyHandle">
         Добавить
       </button>
     </template>
@@ -155,5 +134,22 @@ const pageLinks: PageLink[] = [
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+.logotype {
+  margin: 0;
+  position: absolute;
+  left: var(--page-padding);
+  user-select: none;
+  cursor: pointer;
+  transition: scale 0.2s ease;
+  text-shadow: var(--shadow);
+  a { all: unset; }
+  &:hover {
+    scale: 105%;
+  }
+  &:active {
+    scale: 98%;
+  }
 }
 </style>
