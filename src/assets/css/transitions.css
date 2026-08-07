@@ -70,6 +70,7 @@
     transform 0.25s ease;
   transform-origin: center;
   will-change: opacity, transform;
+  pointer-events: none;
 }
 /* Появление: из -90deg в 0deg — это поворот по часовой стрелке */
 .clock-enter-from {

@@ -114,7 +114,8 @@ const pageLinks: PageLink[] = [
     <form class="form_add" @submit.prevent="uploadStore.handleAdd()">
       <GhostInput v-model="uploadStore.data.title" label="Название книги" required />
       <GhostInput v-model="uploadStore.file" type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf"
-        required />
+      required />
+      <GhostInput v-model="uploadStore.data.author" label="Автор" />
       <GhostInput v-model="uploadStore.data.description" type="textarea" label="Описание книги" />
       <GhostInput label="Теги">
         <TagInput style="width: 100%" />

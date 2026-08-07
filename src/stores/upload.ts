@@ -1,11 +1,14 @@
 import { computed, reactive, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { useFileStorage } from '@composables/useFileStorage'
+import { books } from '@/books'
+import type { IBook } from '@/types'
 
 interface UploadData {
-  title: string
-  description?: string
-  tags: string[]
+  title: IBook['title']
+  description: IBook['description']
+  tags: IBook['tags']
+  author: IBook['author']
 }
 
 export const useUploadStore = defineStore('upload', () => {
@@ -19,8 +22,8 @@ export const useUploadStore = defineStore('upload', () => {
   const closeUpload = () => (isUploadOpen.value = false)
   const openUpload = () => (isUploadOpen.value = true)
 
-  const file = shallowRef<File | undefined>()
-  const cover = shallowRef<File | undefined>()
+  const file = shallowRef<IBook['file'] | undefined>()
+  const cover = shallowRef<IBook['cover'] | undefined>()
   const possibiltyHandle = computed(() => data.title !== '' && !!file.value)
 
   //? Максимальная длина кол-ва тегов у книги
@@ -44,9 +47,17 @@ export const useUploadStore = defineStore('upload', () => {
         // Генерируем уникальный ID на основе времени и случайного числа
         const uniqueId = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
 
-        console.log(`Сохранение файла: ${file.value.name} с ID: ${uniqueId}`)
-        await saveFile(uniqueId, file.value)
+        console.log(`Сохранение файла: ${file.value?.name} с ID: ${uniqueId}`)
+        // await saveFile(uniqueId, file.value)
 
+        console.dir({ ...data, file: file.value, cover: cover.value })
+        books.value.push({
+          title: data.title,
+          file: file.value as File,
+          cover: cover.value,
+          description: data.description,
+          tags: data.tags 
+        })
         // Здесь можно сохранить связь между uniqueId и данными из data (title, tags)
         // Например, в другом сторе или в том же IndexedDB
 
@@ -79,6 +90,7 @@ export const useUploadStore = defineStore('upload', () => {
     data.title = ''
     data.description = ''
     data.tags = []
+    data.author = ''
     file.value = undefined
     cover.value = undefined
     return reserve

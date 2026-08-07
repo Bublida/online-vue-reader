@@ -38,9 +38,16 @@ const search = useSearchStore();
 
 const confirmDelete = async () => {
   const ok = await confirm({
-    title: "Удаление",
     text: "Вы действительно хотите удалить книгу?",
     actions: { ok: "Удалить" }
+  })
+
+  console.log(ok)
+}
+
+const confirmRestoreProgress = async () => {
+  const ok = await confirm({
+    text: "Вы действительно хотите сбросить прогресс чтения?",
   })
 
   console.log(ok)
@@ -79,7 +86,7 @@ onEscapeKey(() => emits('close'))
           <IconDots v-else data-icon />
         </button>
         <template #options>
-          <button class="base borderless wide start">
+          <button class="base borderless wide start" @click="confirmRestoreProgress">
             <IconRestore class="icon" />
             Сбросить прогресс
           </button>
@@ -134,13 +141,14 @@ onEscapeKey(() => emits('close'))
       close-button
     >
       <form class="form_add" @submit.prevent="">
-        <GhostInput label="Название книги" required />
+        <p>Тут форма редактирования книги</p>
+        <!-- <GhostInput label="Название книги" required />
         <GhostInput type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf" required />
         <GhostInput type="textarea" label="Описание книги" />
         <GhostInput label="Теги">
           <TagInput style="width: 20rem" />
         </GhostInput>
-        <GhostInput label="Обложка книги" type="file" accept="image/*" />
+        <GhostInput label="Обложка книги" type="file" accept="image/*" /> -->
       </form>
       <template #options>
         <button class="base prime" @click="() => {}" :disabled="false">Добавить</button>

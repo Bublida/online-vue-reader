@@ -30,7 +30,9 @@ onClickOutside(modal, () => emits('close'))
                <button v-if="closeButton" class="base borderless close-button" @click="$emit('close')">
                   <IconX data-icon />
                </button>
-               <slot />
+               <div class="modal-content">
+                  <slot />
+               </div>
                <div class="modal-bottom">
                   <slot name="options">
                      <button class="base" @click="$emit('close')">Закрыть</button>
@@ -68,14 +70,22 @@ onClickOutside(modal, () => emits('close'))
 }
 
 .modal-body {
+   display: grid;
+   grid-template-rows: 1fr auto auto;
    position: relative;
    z-index: 1;
    max-width: 90%;
    max-height: 90%;
    min-width: 20%;
-   min-height: 20%;
+   min-height: 10%;
    overflow: auto;
    padding: 1.5rem;
+}
+
+.modal-content {
+   &:first-child {
+      grid-row: span 2; 
+   }
 }
 
 .modal-bottom {
