@@ -12,22 +12,18 @@ import {
   IconBook,
 } from '@iconify-prerendered/vue-tabler'
 import ModalComponent from '@atoms/ModalComponent.vue'
-import { ref } from 'vue'
 import DropMenu from '@atoms/DropMenu.vue'
 import { useToggle } from '@vueuse/core'
 import onEscapeKey from '@composables/onEscapeKey'
-import { useSearchStore } from '@/stores/search-params'
+import { useSearchStore } from '@stores/search-params'
 import { confirm } from '@stores/confirm'
+import { useBookEditStore } from '@stores/book-edit'
 
 defineProps<{
   data: IBook
 }>()
 const emits = defineEmits(['close'])
-
-//? Отрефакторить в стор
-const editOpen = ref(false)
-const closeEdit = () => (editOpen.value = false)
-const openEdit = () => (editOpen.value = true)
+const editStore = useBookEditStore();
 
 //? Пока просто муляж
 const [favourite, toggleFavourite] = useToggle(false)
@@ -58,13 +54,8 @@ onEscapeKey(() => emits('close'))
 
 <template>
   <div class="card-popover block">
-    <img
-      v-if="data.cover"
-      :src="data.cover"
-      :alt="`Обложка книги '${data.title}'`"
-      class="pop-cover border"
-      loading="lazy"
-    />
+    <img v-if="data.cover" :src="data.cover" :alt="`Обложка книги '${data.title}'`" class="pop-cover border"
+      loading="lazy" />
     <div class="pop-title_container">
       <h3 class="pop-title">{{ data.title }}</h3>
       <p v-if="data.author" class="author">{{ data.author }}</p>
@@ -73,15 +64,11 @@ onEscapeKey(() => emits('close'))
       <button @click="$emit('close')" class="base borderless" data-title="Закрыть">
         <IconX data-icon="sm" />
       </button>
-      <button @click="openEdit" class="base borderless" data-title="Редактировать">
+      <button @click.self="editStore.openEdit(data)" class="base borderless" data-title="Редактировать">
         <IconEdit data-icon="sm" />
       </button>
       <DropMenu :is-open="optionsOpen" @toggle="optionsToggle()" align="bottom-left">
-        <button
-          class="btn base borderless"
-          :data-title="optionsOpen ? undefined : 'Опции'"
-          @click="optionsToggle()"
-        >
+        <button class="btn base borderless" :data-title="optionsOpen ? undefined : 'Опции'" @click="optionsToggle()">
           <IconChevronUp v-if="optionsOpen" data-icon />
           <IconDots v-else data-icon />
         </button>
@@ -96,11 +83,8 @@ onEscapeKey(() => emits('close'))
           </button>
         </template>
       </DropMenu>
-      <button
-        class="base borderless"
-        :data-title="favourite ? 'Убрать из избранного' : 'Добавить в избранное'"
-        @click="toggleFavourite()"
-      >
+      <button class="base borderless" :data-title="favourite ? 'Убрать из избранного' : 'Добавить в избранное'"
+        @click="toggleFavourite()">
         <transition name="clock" mode="out-in">
           <IconStarFilled v-if="favourite" data-icon />
           <IconStar v-else data-icon />
@@ -111,35 +95,24 @@ onEscapeKey(() => emits('close'))
     <div class="info">
       <div class="description">
         {{ data.description
-        }}<span v-if="!data.description" style="color: var(--color-black-smooth)"
-          >Описание отсутствует</span
-        >
+        }}<span v-if="!data.description" style="color: var(--color-black-smooth)">Описание отсутствует</span>
       </div>
       <div class="tags-container">
-        <div
-          v-for="(tag, idx) in data.tags"
-          class="tag"
-          style="width: fit-content"
-          :key="idx"
-          :data-title="`Поиск по '${tag}'`"
-          @click="search.addTag(tag)"
-        >
+        <div v-for="(tag, idx) in data.tags" class="tag" style="width: fit-content" :key="idx"
+          :data-title="`Поиск по *${tag}*`" @click="search.addTag(tag)">
           {{ tag }}
         </div>
       </div>
     </div>
 
-    <button class="base prime" style="writing-mode: vertical-rl" data-title="Читать">
-      <IconBook class="icon" />
-      Читать
-    </button>
+    <router-link :to="{ name: 'read', params: { book: data.title } }">
+      <button class="base prime" style="writing-mode: vertical-rl" data-title="Читать">
+        <IconBook class="icon" />
+        Читать
+      </button>
+    </router-link>
     <!--! -->
-    <ModalComponent
-      :is-open="editOpen"
-      modal-title="Редактирование книги"
-      @close="closeEdit"
-      close-button
-    >
+    <ModalComponent :is-open="editStore.isEditOpen" modal-title="Редактирование книги" @close="editStore.closeEdit()" close-button>
       <form class="form_add" @submit.prevent="">
         <p>Тут форма редактирования книги</p>
         <!-- <GhostInput label="Название книги" required />
@@ -151,7 +124,7 @@ onEscapeKey(() => emits('close'))
         <GhostInput label="Обложка книги" type="file" accept="image/*" /> -->
       </form>
       <template #options>
-        <button class="base prime" @click="() => {}" :disabled="false">Добавить</button>
+        <button class="base prime" @click="() => { }" :disabled="false">Добавить</button>
       </template>
     </ModalComponent>
   </div>
@@ -174,6 +147,11 @@ onEscapeKey(() => emits('close'))
 }
 
 .pop-title_container {
+  &:first-child {
+    grid-column: span 2;
+    margin-left: 0.5rem;
+  }
+
   padding-top: 0.5rem;
   width: 100%;
 

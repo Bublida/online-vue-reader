@@ -21,20 +21,22 @@ onClickOutside(popRef, () => {
 <template>
   <div class="card-wrapper">
     <div class="book-card border border-sm" ref="card" @click="open">
-      <img
-        v-if="data.cover"
-        :src="data.cover"
-        :alt="`Обложка книги '${data.title}'`"
-        class="cover"
-        loading="lazy"
-      />
+      <img v-if="data.cover" :src="data.cover" :alt="`Обложка книги '${data.title}'`" class="cover" loading="lazy" />
+      <div v-else class="cover-placeholder">
+        <h4 style="margin: 0;">{{ data.title }}</h4>
+        <p v-if="data.author" class="book-author">
+          {{ data.author }}
+        </p>
+      </div>
       <div class="title-overlay">
         <div class="title-wrapper">
           <IconArrowsMaximize />
-          <h4 style="margin: 0;">{{ data.title }}</h4>
-          <p v-if="data.author" class="book-author">
-            {{ data.author }}
-          </p>
+          <template v-if="data.cover">
+            <h4 style="margin: 0;">{{ data.title }}</h4>
+            <p v-if="data.author" class="book-author">
+              {{ data.author }}
+            </p>
+          </template>
         </div>
       </div>
     </div>
@@ -59,6 +61,7 @@ onClickOutside(popRef, () => {
   flex-direction: column;
   width: fit-content;
   cursor: pointer;
+
   &:hover .title-overlay {
     opacity: 100%;
   }
@@ -70,23 +73,38 @@ onClickOutside(popRef, () => {
   object-fit: contain;
 }
 
+.cover-placeholder {
+  height: 15rem;
+  width: 10rem;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: var(--color-black-smooth);
+
+  +*>.title-wrapper {
+    padding-left: 1rem;
+  }
+}
+
 .title-overlay {
   opacity: 0;
   position: absolute;
   bottom: 0;
   width: 100%;
   padding-top: 8rem;
-  background: linear-gradient(
-    to top,
-    color-mix(var(--color-const-black) 75%, transparent),
-    transparent
-  );
+  background: linear-gradient(to top,
+      color-mix(var(--color-const-black) 75%, transparent),
+      transparent);
   transition: opacity 0.2s ease;
 }
 
 .title-wrapper {
   padding-bottom: 1rem;
   padding-inline: 0.6rem;
+
   * {
     color: var(--color-const-white);
   }

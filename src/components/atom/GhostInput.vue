@@ -94,7 +94,7 @@ label {
 
 .require-marker {
    font-size: smaller;
-   color: var(--color-primary);
+   color: var(--color-primary-groove);
 }
 
 textarea {

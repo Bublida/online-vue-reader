@@ -160,7 +160,10 @@ button.base,
 
    &:not(:disabled, .toggle) {
       &:hover {
-         background: var(--color-black-smooth);
+         &:not(.prime){
+            background: var(--color-black-smooth);
+         }
+         background: var(--color-primary-groove);
          scale: 105%;
          cursor: pointer;
       }

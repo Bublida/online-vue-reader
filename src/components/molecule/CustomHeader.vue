@@ -18,7 +18,7 @@ import { useDark, useToggle } from '@vueuse/core'
 import ModalComponent from '@atoms/ModalComponent.vue'
 import GhostInput from '@atoms/GhostInput.vue'
 import TagInput from '@atoms/TagInput.vue'
-import { useUploadStore } from '@stores/upload.ts'
+import { useBookEditStore } from '@/stores/book-edit'
 
 interface PageLink {
   name?: string
@@ -35,7 +35,7 @@ const [isSettingsOpen, toggleSettings] = useToggle(false)
 const isDark = useDark()
 const toggleTheme = useToggle(isDark)
 
-const uploadStore = useUploadStore()
+const uploadStore = useBookEditStore()
 
 const handleEvent = (link: PageLink) => {
   if (link.event) {
@@ -114,7 +114,7 @@ const pageLinks: PageLink[] = [
     <form class="form_add" @submit.prevent="uploadStore.handleAdd()">
       <GhostInput v-model="uploadStore.data.title" label="Название книги" required />
       <GhostInput v-model="uploadStore.file" type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf"
-      required />
+        required />
       <GhostInput v-model="uploadStore.data.author" label="Автор" />
       <GhostInput v-model="uploadStore.data.description" type="textarea" label="Описание книги" />
       <GhostInput label="Теги">
@@ -145,10 +145,15 @@ const pageLinks: PageLink[] = [
   cursor: pointer;
   transition: scale 0.2s ease;
   text-shadow: var(--shadow);
-  a { all: unset; }
+
+  a {
+    all: unset;
+  }
+
   &:hover {
     scale: 105%;
   }
+
   &:active {
     scale: 98%;
   }

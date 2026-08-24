@@ -1,26 +1,43 @@
 import { computed, reactive, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
-import { useFileStorage } from '@composables/useFileStorage'
+// import { useFileStorage } from '@composables/useFileStorage'
 import { books } from '@/books'
 import type { IBook } from '@/types'
 
-interface UploadData {
+interface EditData {
   title: IBook['title']
   description: IBook['description']
   tags: IBook['tags']
   author: IBook['author']
 }
 
-export const useUploadStore = defineStore('upload', () => {
-  const data = reactive<UploadData>({
+export const useBookEditStore = defineStore('book-edit', () => {
+  const data = reactive<EditData>({
     title: '',
     description: '',
     tags: [],
+    author: ''
   })
 
   const isUploadOpen = ref(false)
   const closeUpload = () => (isUploadOpen.value = false)
   const openUpload = () => (isUploadOpen.value = true)
+
+  const isEditOpen = ref(false)
+  const closeEdit = () => {
+    clear();
+    isEditOpen.value = false
+  }
+  const openEdit = (_data: IBook) => {
+    data.author = _data.author;
+    data.title = _data.title;
+    data.description = _data.description;
+    data.tags = _data.tags;
+    file.value = _data.file;
+    cover.value = _data.cover;
+
+    isEditOpen.value = true
+  }
 
   const file = shallowRef<IBook['file'] | undefined>()
   const cover = shallowRef<IBook['cover'] | undefined>()
@@ -29,25 +46,27 @@ export const useUploadStore = defineStore('upload', () => {
   //? Максимальная длина кол-ва тегов у книги
   const maxTagLength = 10;
 
-  const { saveFile } = useFileStorage()
+  // const { saveFile } = useFileStorage()
 
   const addTag = (tag: string) => {
-    if (checkUnique(tag) && checkLength()) {
+    if (checkUnique(tag) && checkLength() && data.tags) {
       data.tags.push(tag)
     }
   }
 
   const removeTag = (tag: string) => {
-    data.tags = data.tags.filter((t) => t !== tag)
+    if (data.tags) {
+      data.tags = data.tags.filter((t) => t !== tag)
+    }
   }
 
-  const handleAdd = async (cb?: () => void) => {
+  const handleAdd = () => {
     handle(async () => {
       try {
         // Генерируем уникальный ID на основе времени и случайного числа
         const uniqueId = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
 
-        console.log(`Сохранение файла: ${file.value?.name} с ID: ${uniqueId}`)
+        // console.log(`Сохранение файла: ${file.value?.name} с ID: ${uniqueId}`)
         // await saveFile(uniqueId, file.value)
 
         console.dir({ ...data, file: file.value, cover: cover.value })
@@ -56,12 +75,10 @@ export const useUploadStore = defineStore('upload', () => {
           file: file.value as File,
           cover: cover.value,
           description: data.description,
-          tags: data.tags 
+          tags: data.tags,
+          author: data.author
         })
-        // Здесь можно сохранить связь между uniqueId и данными из data (title, tags)
-        // Например, в другом сторе или в том же IndexedDB
-
-        if (cb) cb()
+        closeUpload()
         clear()
       } catch (e) {
         console.error('Ошибка сохранения:', e)
@@ -70,9 +87,9 @@ export const useUploadStore = defineStore('upload', () => {
     })
   }
 
-  const handleEdit = async () => {
+  const handleEdit = () => {
     handle(async () => {
-
+      console.log('Отредактировано!')
     })
   }
 
@@ -82,8 +99,8 @@ export const useUploadStore = defineStore('upload', () => {
     }
   }
 
-  const checkUnique = (tag: string) => !data.tags.includes(tag)
-  const checkLength = () => data.tags.length <= maxTagLength;
+  const checkUnique = (tag: string) => data.tags && !data.tags.includes(tag)
+  const checkLength = () => data.tags && data.tags.length <= maxTagLength;
 
   const clear = () => {
     const reserve = { ...data }
@@ -110,5 +127,8 @@ export const useUploadStore = defineStore('upload', () => {
     isUploadOpen,
     openUpload,
     closeUpload,
+    isEditOpen,
+    openEdit,
+    closeEdit
   }
 })
