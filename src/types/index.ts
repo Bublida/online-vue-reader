@@ -1,14 +1,15 @@
 export interface IBook {
-   title: string,
-   file: File | string,
-   cover?: string,
-   description?: string,
-   tags?: string[],
-   author?: string
+  id: number,
+  title: string,
+  file: File | string,
+  cover?: string,
+  description?: string,
+  tags?: string[],
+  author?: string
 }
 
 export interface IConfirm {
-   title?: string,
-   text?: string,
-   actions: { ok?: string, cancel?: string } 
+  title?: string,
+  text?: string,
+  actions: { ok?: string, cancel?: string }
 }

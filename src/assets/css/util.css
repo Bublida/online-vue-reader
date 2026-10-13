@@ -2,14 +2,16 @@
   border: var(--border-base);
   border-radius: var(--border-rad);
   background-color: var(--color-white);
-  & > &,
-  & > .block,
-  .block > &,
-  & > button.base,
-  & > * > button.base,
-  & > * > * > button.base {
+
+  &>&,
+  &>.block,
+  .block>&,
+  &>button.base,
+  &>*>button.base,
+  &>*>*>button.base {
     border-radius: calc(var(--border-rad) / 2);
   }
+
   &.border-sm {
     border-radius: calc(var(--border-rad) / 2);
   }
@@ -24,24 +26,33 @@
   border-radius: var(--border-rad);
   background-color: var(--color-white);
   box-shadow: var(--shadow);
-
   padding: 0.75rem;
+}
+
+.block-dot {
+  padding: 0.75rem;
+  border: var(--border-base);
+  border-radius: var(--border-rad);
+  background-color: var(--color-white);
+  border-style: dotted;
+  border-width: 0.25rem;
 }
 
 .dot-bg {
   position: relative;
-  backdrop-filter: blur(0.35rem);
-  &::after{
-      content: '';
-      position: absolute;
-      opacity: 20%;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      z-index: -1;
-      background: radial-gradient(var(--color-black) 50%, var(--color-white) 60%);
-      background-size: 5px 5px;
-      background-position: center;
-      background-repeat: repeat;
-   }
+  backdrop-filter: blur(0.75rem);
+
+  &::after {
+    content: '';
+    position: absolute;
+    opacity: 20%;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    z-index: -1;
+    background: radial-gradient(var(--color-black) 50%, var(--color-white) 60%);
+    background-size: 5px 5px;
+    background-position: center;
+    background-repeat: repeat;
+  }
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useToggle } from '@vueuse/core';
+import HoverWrapper from '@atoms/HoverWrapper.vue';
 
 const [val, toggler] = useToggle(false);
 </script>
@@ -55,6 +56,22 @@ const [val, toggler] = useToggle(false);
   <h1>Модалка **WIP**</h1>
   <div class="template-container">
     <button class="base prime">Открыть модалку</button>
+  </div>
+  <h1>Hover component</h1>
+  <div class="template-container">
+
+    <HoverWrapper style="border-radius: var(--border-rad);">
+      <div class="block" style="height: 10rem; width: 10rem;">
+        Test text
+      </div>
+      <template #overlay>
+        <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+          <button class="base">Test button</button>
+          <button class="base">Test button</button>
+        </div>
+      </template>
+    </HoverWrapper>
+
   </div>
 
 </template>

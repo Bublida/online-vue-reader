@@ -19,7 +19,7 @@ header {
   top: 0;
   padding-block: 0.75rem;
   height: 3rem;
-  z-index: 11;
+  z-index: 1000;
 }
 
 header,

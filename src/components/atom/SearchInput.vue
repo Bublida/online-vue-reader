@@ -1,14 +1,6 @@
 <script lang="ts" setup>
 import { useSearchStore } from '@/stores/search-params';
 import { IconSearch, IconX } from '@iconify-prerendered/vue-tabler';
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-
-// const prompt = ref('');
-
-// const clear = () => prompt.value = '';
-
-const router = useRouter();
 
 const search = useSearchStore();
 

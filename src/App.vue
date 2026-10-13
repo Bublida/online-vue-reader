@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import CustomHeader from '@molecules/CustomHeader.vue'
+import CustomHeader from '@organisms/CustomHeader.vue'
 import CustomFooter from '@atoms/CustomFooter.vue'
 import ConfirmModal from '@molecules/ConfirmModal.vue';
 </script>

@@ -25,7 +25,7 @@ const handleAddTag = () => {
       </div>
       <div class="tag_input-container">
          <input ref="input" type="text" maxlength="25" style="width: 100%;" class="base" v-model="text" :disabled="!uploadStore.checkLength()">
-         <button v-if="text.length > 0 && uploadStore.checkUnique(text)" class="base borderless add_button" style="padding:0;" data-title="Добавить" @click.stop="uploadStore.addTag(text)">
+         <button v-if="text.length > 0 && uploadStore.checkUnique(text)" class="base borderless add_button" style="padding:0;" data-title="Добавить" @click.stop="handleAddTag">
             <IconPlus data-icon/>
          </button>
       </div>

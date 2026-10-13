@@ -1,12 +1,13 @@
 :root {
-  --color-primary: #ff7d00;
-  --color-secondary: #c84153;
+  --color-primary: #bda16a;
+  --color-secondary: #c11827;
   --color-black: #000000;
-  --color-white: #ffffff;
+  --color-white: #F5EFE1;
   --color-const-black: #000000;
   --color-const-white: #ffffff;
 
   --color-black-smooth: color-mix(var(--color-black), var(--color-white) 80%);
+  --color-black-smoothier: color-mix(var(--color-black), var(--color-white) 90%);
 
   --border-base: 0.05rem solid var(--color-black-smooth);
   --border-rad: 0.75rem;
@@ -22,10 +23,13 @@
 }
 
 :root.dark {
+  --color-primary: #97D7FF;
+  --color-secondary: #ff4352;
   --color-black: #ffffff;
   --color-white: #1e1d1d;
 
   --shadow: none;
 
   --color-black-smooth: color-mix(var(--color-black) 30%, var(--color-white));
+  --color-black-smoothier: color-mix(var(--color-black) 15%, var(--color-white));
 }

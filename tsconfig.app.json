@@ -15,8 +15,9 @@
       "@organisms/*": ["./src/components/organism/*"],
       "@pages/*": ["./src/components/pages/*"],
       "@stores/*": ["./src/stores/*"],
-      "@composables/*": ["./src/composables/*"],
-      "@types/*": ["./src/types/*"],
+      "@core/*": ["./src/core/*"],
+      "@composables/*": ["./src/core/composables/*"],
+      "@types/*": ["./src/types/*"]
     },
 
     // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.

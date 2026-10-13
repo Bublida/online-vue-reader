@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import {
-  IconHome2,
+  // IconHome2,
   IconBook,
   IconDotsVertical,
   IconChevronUp,
@@ -8,6 +8,7 @@ import {
   IconPlus,
   IconSun,
   IconMoon,
+  IconScribble,
 } from '@iconify-prerendered/vue-tabler'
 import SearchInput from '@atoms/SearchInput.vue'
 import HeaderTab from '@atoms/HeaderTab.vue'
@@ -15,10 +16,11 @@ import { useRoute, useRouter } from 'vue-router'
 import { type Component } from 'vue'
 import DropMenu from '@atoms/DropMenu.vue'
 import { useDark, useToggle } from '@vueuse/core'
-import ModalComponent from '@atoms/ModalComponent.vue'
-import GhostInput from '@atoms/GhostInput.vue'
-import TagInput from '@atoms/TagInput.vue'
 import { useUploadStore } from '@stores/upload.ts'
+import { confirm } from '@stores/confirm'
+import NewBookModal from '@molecules/NewBookModal.vue'
+import { storeToRefs } from 'pinia'
+import { useBookStore } from '@/stores/books'
 
 interface PageLink {
   name?: string
@@ -30,6 +32,9 @@ interface PageLink {
 
 const route = useRoute()
 const router = useRouter()
+
+//? Пока муляж
+const { tips } = storeToRefs(useBookStore());
 
 const [isSettingsOpen, toggleSettings] = useToggle(false)
 const isDark = useDark()
@@ -48,12 +53,22 @@ const handleEvent = (link: PageLink) => {
   }
 }
 
+const handleTheme = async () => {
+  if (isDark.value) {
+    if (await confirm({ text: 'Вы действительно хотите сменить тему?' })) {
+      toggleTheme()
+    }
+  } else {
+    toggleTheme()
+  }
+}
+
 const pageLinks: PageLink[] = [
-  {
-    name: 'dashboard',
-    title: 'Главная страница',
-    component: IconHome2,
-  },
+  // {
+  //   name: 'hellopage',
+  //   title: 'Главная страница',
+  //   component: IconHome2,
+  // },
   {
     name: 'books',
     title: 'Книги',
@@ -70,15 +85,20 @@ const pageLinks: PageLink[] = [
 <template>
   <HeaderTab>
     <template #before>
-      <h1 class="logotype" data-title="Перейти на главную">
-        <router-link :to="{ name: 'dashboard' }">
-          точка.
-        </router-link>
+      <h1 class="logotype" :class="{ 'dark-logotype': !isDark }">
+        <router-link :to="{ name: 'hellopage' }"> точка. </router-link>
       </h1>
     </template>
     <template #main>
-      <button v-for="(link, idx) in pageLinks" :key="idx" class="base" :data-title="link.title"
-        @click="handleEvent(link)" :selected="route.name === link.name" :class="{ outline: route.name === link.name }">
+      <button
+        v-for="(link, idx) in pageLinks"
+        :key="idx"
+        class="base"
+        :data-title="link.title"
+        @click="handleEvent(link)"
+        :selected="route.name === link.name"
+        :class="{ outline: route.name === link.name }"
+      >
         <component :is="link.component" data-icon />
       </button>
     </template>
@@ -90,44 +110,42 @@ const pageLinks: PageLink[] = [
         <IconPlus data-icon />
       </button>
 
+      <button class="base borderless" data-title="Заметки" :disabled="tips.length < 1">
+        <IconScribble data-icon />
+      </button>
+
       <DropMenu :is-open="isSettingsOpen" @toggle="toggleSettings()" align="bottom-left">
-        <button class="base borderless" :data-title="isSettingsOpen ? undefined : 'Настройки'"
-          @click="toggleSettings()">
+        <button
+          class="base borderless"
+          :class="{ active: isSettingsOpen }"
+          :data-title="isSettingsOpen ? undefined : 'Настройки'"
+          @click="toggleSettings()"
+        >
           <IconChevronUp v-if="isSettingsOpen" data-icon />
           <IconDotsVertical v-else data-icon />
         </button>
         <template #options>
-          <button class="base borderless start wide" @click="toggleTheme()">
+          <button class="base borderless start wide" @click="handleTheme()">
             <transition name="clock" mode="out-in">
               <IconMoon v-if="isDark" class="icon" />
               <IconSun v-else class="icon" />
             </transition>
             Сменить тему
           </button>
+
+          <!--!!! DEV  -->
+          <button class="base borderless wide" @click="$router.push({ name: 'components' })">
+            DEV Компоненты
+          </button>
         </template>
       </DropMenu>
     </template>
+    <template #after>
+      <div class="lastbook"></div>
+    </template>
   </HeaderTab>
 
-  <ModalComponent modal-title="Добавление книги" :is-open="uploadStore.isUploadOpen" @close="uploadStore.closeUpload"
-    close-button>
-    <form class="form_add" @submit.prevent="uploadStore.handleAdd()">
-      <GhostInput v-model="uploadStore.data.title" label="Название книги" required />
-      <GhostInput v-model="uploadStore.file" type="file" label="Файл книги" accept=".md,.epub,.fb2,.txt,.pdf"
-      required />
-      <GhostInput v-model="uploadStore.data.author" label="Автор" />
-      <GhostInput v-model="uploadStore.data.description" type="textarea" label="Описание книги" />
-      <GhostInput label="Теги">
-        <TagInput style="width: 100%" />
-      </GhostInput>
-      <GhostInput label="Обложка книги" v-model="uploadStore.cover" type="file-url" accept="image/*" />
-    </form>
-    <template #options>
-      <button class="base prime" @click="uploadStore.handleAdd()" :disabled="!uploadStore.possibiltyHandle">
-        Добавить
-      </button>
-    </template>
-  </ModalComponent>
+  <NewBookModal />
 </template>
 
 <style scoped>
@@ -143,14 +161,31 @@ const pageLinks: PageLink[] = [
   left: var(--page-padding);
   user-select: none;
   cursor: pointer;
-  transition: scale 0.2s ease;
+  transition:
+    scale 0.2s ease,
+    opacity 0.2s ease;
   text-shadow: var(--shadow);
-  a { all: unset; }
+  a {
+    all: unset;
+  }
   &:hover {
-    scale: 105%;
+    opacity: 0.5;
   }
   &:active {
-    scale: 98%;
+    scale: 95%;
+    opacity: 0.75;
   }
+}
+
+.dark-logotype {
+  font-family: 'GreatVibes', 'Times New Roman', Times, serif;
+  font-size: 2.5em;
+}
+
+.lastbook {
+  position: absolute;
+  right: var(--page-padding);
+  display: flex;
+  gap: 0.5rem;
 }
 </style>

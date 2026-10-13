@@ -1,7 +1,5 @@
 import { computed, reactive, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
-import { useFileStorage } from '@composables/useFileStorage'
-import { books } from '@/books'
 import type { IBook } from '@/types'
 
 interface UploadData {
@@ -16,6 +14,7 @@ export const useUploadStore = defineStore('upload', () => {
     title: '',
     description: '',
     tags: [],
+    author: ''
   })
 
   const isUploadOpen = ref(false)
@@ -28,8 +27,6 @@ export const useUploadStore = defineStore('upload', () => {
 
   //? Максимальная длина кол-ва тегов у книги
   const maxTagLength = 10;
-
-  const { saveFile } = useFileStorage()
 
   const addTag = (tag: string) => {
     if (checkUnique(tag) && checkLength()) {
@@ -44,20 +41,16 @@ export const useUploadStore = defineStore('upload', () => {
   const handleAdd = async (cb?: () => void) => {
     handle(async () => {
       try {
-        // Генерируем уникальный ID на основе времени и случайного числа
-        const uniqueId = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
-
-        console.log(`Сохранение файла: ${file.value?.name} с ID: ${uniqueId}`)
-        // await saveFile(uniqueId, file.value)
 
         console.dir({ ...data, file: file.value, cover: cover.value })
-        books.value.push({
-          title: data.title,
-          file: file.value as File,
-          cover: cover.value,
-          description: data.description,
-          tags: data.tags 
-        })
+        // books.value.push({
+        //   title: data.title,
+        //   file: file.value as File,
+        //   cover: cover.value,
+        //   description: data.description,
+        //   tags: data.tags,
+        //   author: data.author
+        // })
         // Здесь можно сохранить связь между uniqueId и данными из data (title, tags)
         // Например, в другом сторе или в том же IndexedDB
 
