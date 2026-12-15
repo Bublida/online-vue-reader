@@ -22,11 +22,11 @@ const [val, toggler] = useToggle(false);
       <div class="icon top large">🍔</div>
       С иконкой
     </button>
-    <button class="base " data-title="Это реально хлеб">
+    <button class="base " v-tooltip="'Это реально хлеб'">
       <div class="icon large">🍞</div>
     </button>
     <button class=" ">Не стилизованная</button>
-    <button class="base " data-title="Очень крутое описание кнопки!">С описанием</button>
+    <button class="base " v-tooltip="'Очень крутое описание кнопки!'">С описанием</button>
     <button class="base toggle" :data-toggle="val" @click="toggler()"></button>
   </div>
   <h1>Строки ввода</h1>

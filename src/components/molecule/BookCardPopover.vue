@@ -103,17 +103,17 @@ onEscapeKey(() => emits('close'))
       <p v-if="data.author" class="author">{{ data.author }}</p>
     </div>
     <nav class="btn-menu">
-      <button @click="$emit('close')" class="base borderless" data-title="Закрыть">
+      <button @click="$emit('close')" class="base borderless" v-tooltip="'Закрыть'">
         <IconX data-icon="sm" />
       </button>
-      <button @click="openEdit" class="base borderless" data-title="Редактировать">
+      <button @click="openEdit" class="base borderless" v-tooltip="'Редактировать'">
         <IconEdit data-icon="sm" />
       </button>
       <DropMenu :is-open="optionsOpen" @toggle="optionsToggle()" align="bottom-left">
         <button
           class="base borderless"
           :class="{ active: optionsOpen }"
-          :data-title="optionsOpen ? undefined : 'Опции'"
+          v-tooltip="optionsOpen ? undefined : 'Опции'"
           @click="optionsToggle()"
         >
           <IconChevronUp v-if="optionsOpen" data-icon />
@@ -132,7 +132,7 @@ onEscapeKey(() => emits('close'))
       </DropMenu>
       <button
         class="base borderless"
-        :data-title="inFav ? 'Убрать из избранного' : 'Добавить в избранное'"
+        v-tooltip="inFav ? 'Убрать из избранного' : 'Добавить в избранное'"
         @click="handleFav"
       >
         <transition name="clock" mode="out-in">
@@ -155,7 +155,7 @@ onEscapeKey(() => emits('close'))
           class="tag"
           style="width: fit-content"
           :key="idx"
-          :data-title="`Поиск по '${tag}'`"
+          v-tooltip="`Поиск по '${tag}'`"
           @click="search.addTag(tag)"
         >
           {{ tag }}
@@ -163,7 +163,7 @@ onEscapeKey(() => emits('close'))
       </div>
     </div>
 
-    <button class="base prime" style="writing-mode: vertical-rl" data-title="Читать">
+    <button class="base prime" style="writing-mode: vertical-rl" v-toolrip="'Читать'">
       <IconBook class="icon" />
       Читать
     </button>

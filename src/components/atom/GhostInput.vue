@@ -56,7 +56,7 @@ const fileName = computed(() => {
                 {{ fileName }}
               </button>
                <input v-if="type === 'file-url' && (typeof model === 'string' || !model)" v-model="(model as string)" style="width: 100%;" class="base" type="text" :required="required" :disabled="disabled" placeholder="https://...">
-            <button v-if="model" class="base" @click.prevent="clear" data-title="Очистить">
+            <button v-if="model" class="base" @click.prevent="clear" v-tooltip="'Очистить'">
                <IconX data-icon="xsm" />
             </button>
          </div>

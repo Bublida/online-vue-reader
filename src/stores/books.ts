@@ -18,7 +18,7 @@ export const useBookStore = defineStore("books", () => {
       id: 2,
       title: "1984",
       file: "",
-      // cover: "https://content.img-gorod.ru/pim/products/images/2b/5d/0199ea1b-a726-7c8b-a53b-e78de4f12b5d.jpg",
+      cover: "https://content.img-gorod.ru/pim/products/images/2b/5d/0199ea1b-a726-7c8b-a53b-e78de4f12b5d.jpg",
       description: "Антиутопический роман Джорджа Оруэлла о тоталитарном обществе",
       tags: ["антиутопия", "классика", "политика"],
       author: "Джордж Оруэлл"
@@ -93,22 +93,6 @@ export const useBookStore = defineStore("books", () => {
       author: "Антуан де Сент-Экзюпери"
     },
     {
-      id: 2351,
-      title: "Маленький принц",
-      file: "",
-      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQixmWI3UP6n4WGD31_q3AqMA-ZFcoO01MNHFy8JGLYyfXiTRTu6tbpBxCF&s=10",
-      tags: ["притча", "детская литература"],
-      author: "Антуан де Сент-Экзюпери"
-    },
-    {
-      id: 2351,
-      title: "Маленький принц",
-      file: "",
-      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQixmWI3UP6n4WGD31_q3AqMA-ZFcoO01MNHFy8JGLYyfXiTRTu6tbpBxCF&s=10",
-      tags: ["притча", "детская литература"],
-      author: "Антуан де Сент-Экзюпери"
-    },
-    {
       id: 9090,
       title: "Фауст",
       file: "",
@@ -173,9 +157,7 @@ export const useBookStore = defineStore("books", () => {
     }
   ]);
 
-  const colBooks = ref<IBook[][]>([])
-
-  const tips = ref<string[]>([]);
+  const tips = ref<string[]>(['dwadaw']);
 
   const favIds = ref<IBook['id'][]>([])
   const favBooks = computed(() => {

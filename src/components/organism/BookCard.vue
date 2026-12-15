@@ -28,8 +28,8 @@ onClickOutside(popRef, () => {
 
 <template>
   <div class="card-wrapper">
-    <div class="book-card border border-sm" ref="card" @click="open">
-      <HoverWrapper class="hover-overlay">
+    <div class="book-card border border-sm" ref="card">
+      <HoverWrapper class="hover-overlay" @overlay-click="open">
         <!-- Cover -->
         <img
           v-if="data.cover && !coverError"
@@ -46,10 +46,7 @@ onClickOutside(popRef, () => {
             {{ data.author }}
           </p>
         </div>
-        <!-- Favicon -->
-        <BookFavMark v-if="fav" @on-push-end="BStore.delFav(data.id)">
-          <IconStarFilled />
-        </BookFavMark>
+
         <!-- Overlay -->
         <template #overlay>
           <IconArrowsMaximize />
@@ -61,6 +58,10 @@ onClickOutside(popRef, () => {
           </template>
         </template>
       </HoverWrapper>
+      <!-- Favicon -->
+      <BookFavMark v-if="fav" @on-push-end="BStore.delFav(data.id)">
+        <IconStarFilled />
+      </BookFavMark>
     </div>
     <transition name="scale">
       <BookCardPopover @close="close" v-if="popOpen" :data="data" :in-fav="fav" ref="popRef" />
@@ -77,6 +78,8 @@ onClickOutside(popRef, () => {
 }
 
 .book-card {
+  --cover-size: 15rem;
+
   position: relative;
   overflow: hidden;
   display: flex;
@@ -89,8 +92,9 @@ onClickOutside(popRef, () => {
 }
 
 .cover {
-  height: 15rem;
+  height: var(--cover-size);
   min-width: 9rem;
+  /* max-width: var(--cover-size); */
   width: 100%;
   object-fit: cover;
 }
@@ -103,7 +107,7 @@ onClickOutside(popRef, () => {
 }
 
 .cover-placeholder {
-  height: 15rem;
+  height: var(--cover-size);
   width: 10rem;
   background: var(--color-primary);
   display: flex;

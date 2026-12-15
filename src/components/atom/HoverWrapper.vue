@@ -1,14 +1,16 @@
 <script lang="ts" setup>
 import type { ClassValue } from 'vue'
 
+defineEmits(['overlay-click'])
+
 defineProps<{
   overlayStyle?: ClassValue
-}>();
+}>()
 </script>
 <template>
   <div class="wrapper">
     <slot />
-    <div class="overlay-wrapper">
+    <div class="overlay-wrapper" @click="$emit('overlay-click')">
       <div class="overlay" :style="overlayStyle">
         <slot name="overlay" />
       </div>
@@ -47,5 +49,6 @@ defineProps<{
 .overlay {
   padding-bottom: 0.6rem;
   margin-inline: 0.6rem;
+  user-select: none;
 }
 </style>

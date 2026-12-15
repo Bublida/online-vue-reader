@@ -16,29 +16,3 @@ body {
    font-family: 'Montserrat', Helvetica, sans-serif;
    transition: background-color 0.2s ease;
 }
-
-*[data-title] {
-  position: relative;
-
-  &:hover {
-    z-index: 99999;
-
-    &::after {
-      content: attr(data-title);
-      position: absolute;
-      top: calc(100% + 0.5rem);
-      left: 50%;
-      transform: translateX(-50%);
-      width: max-content;
-      background-color: color-mix(var(--color-white) 75%, transparent);
-      padding: 0.25rem 0.5rem;
-      border-radius: var(--border-rad);
-      color: var(--color-black);
-      writing-mode: initial;
-      z-index: 1;
-      pointer-events: none;
-      font-size: 0.75rem;
-      font-weight: 300;
-    }
-  }
-}

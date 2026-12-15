@@ -19,13 +19,13 @@ const handleAddTag = () => {
    <form @submit.prevent="handleAddTag" @click="input?.focus()">
       <div class="tag-container">
          <transition-group name="fade">
-            <div class="tag" v-for="(tag, idx) in uploadStore.data.tags" style="position: relative;" :key="idx" :data-title="`Удалить тег`"
+            <div class="tag" v-for="(tag, idx) in uploadStore.data.tags" style="position: relative;" :key="idx" :v-tooltip="`Удалить тег`"
                @click.stop="uploadStore.removeTag(tag)">{{ tag }}</div>
          </transition-group>
       </div>
       <div class="tag_input-container">
          <input ref="input" type="text" maxlength="25" style="width: 100%;" class="base" v-model="text" :disabled="!uploadStore.checkLength()">
-         <button v-if="text.length > 0 && uploadStore.checkUnique(text)" class="base borderless add_button" style="padding:0;" data-title="Добавить" @click.stop="handleAddTag">
+         <button v-if="text.length > 0 && uploadStore.checkUnique(text)" class="base borderless add_button" style="padding:0;" v-tooltip="'Добавить'" @click.stop="handleAddTag">
             <IconPlus data-icon/>
          </button>
       </div>

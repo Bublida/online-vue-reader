@@ -11,7 +11,7 @@ const search = useSearchStore();
       <form class="search-container" @submit.prevent="search.search()" id="search-tab">
          <input type="text" class="base search-input border border-sm" placeholder="Поиск по книгам" v-model="search.query">
          <button v-if="search.query.length > 0" type="reset" class="base borderless paddingless clear-btn" style="padding: 0.3rem;"  @click="search.clear('query')"
-            data-title="Очистить ввод">
+            v-tooltip="'Очистить ввод'">
             <IconX data-icon />
          </button>
       </form>

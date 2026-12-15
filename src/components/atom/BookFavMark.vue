@@ -33,6 +33,9 @@ useDraggable(favRef, {
     }
   },
   onEnd(_, ev) {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    ev.stopPropagation()
     if (favRef.value) {
       favRef.value.style.top = maxLength
       favRef.value.style.cursor = 'grab'
@@ -45,7 +48,7 @@ useDraggable(favRef, {
 </script>
 
 <template>
-  <div class="fav-icon" ref="favRef">
+  <div class="fav-icon" ref="favRef" v-tooltip="'Потяните, чтобы убрать из избранного'">
     <slot />
   </div>
 </template>

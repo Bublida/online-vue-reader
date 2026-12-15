@@ -25,7 +25,7 @@ const { books, favBooks } = storeToRefs(BStore)
           class="tag"
           style="width: fit-content; height: fit-content"
           :key="idx"
-          :data-title="`Убрать '${tag}' из выборки`"
+          v-tooltip="`Убрать '${tag}' из выборки`"
           @click="search.removeTag(tag)"
         >
           {{ tag }}
@@ -47,7 +47,7 @@ const { books, favBooks } = storeToRefs(BStore)
         @click="useUploadStore().openUpload"
         class="base borderless"
         style="width: 4rem"
-        data-title="Добавить книгу"
+        v-tooltip="'Добавить книгу'"
       >
         <IconPlus data-icon="md" />
       </button>

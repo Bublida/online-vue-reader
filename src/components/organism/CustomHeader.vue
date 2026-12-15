@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import {
-  // IconHome2,
   IconBook,
   IconDotsVertical,
   IconChevronUp,
@@ -9,6 +8,7 @@ import {
   IconSun,
   IconMoon,
   IconScribble,
+  // IconUser,
 } from '@iconify-prerendered/vue-tabler'
 import SearchInput from '@atoms/SearchInput.vue'
 import HeaderTab from '@atoms/HeaderTab.vue'
@@ -64,13 +64,8 @@ const handleTheme = async () => {
 }
 
 const pageLinks: PageLink[] = [
-  // {
-  //   name: 'hellopage',
-  //   title: 'Главная страница',
-  //   component: IconHome2,
-  // },
   {
-    name: 'books',
+    name: 'hellopage',
     title: 'Книги',
     component: IconBook,
   },
@@ -94,7 +89,7 @@ const pageLinks: PageLink[] = [
         v-for="(link, idx) in pageLinks"
         :key="idx"
         class="base"
-        :data-title="link.title"
+        v-tooltip="link.title"
         @click="handleEvent(link)"
         :selected="route.name === link.name"
         :class="{ outline: route.name === link.name }"
@@ -106,11 +101,11 @@ const pageLinks: PageLink[] = [
       <SearchInput />
 
       <!--? Нужно ли деление на секции -->
-      <button class="base borderless" data-title="Добавить книгу" @click="uploadStore.openUpload">
+      <button class="base borderless" v-tooltip="'Добавить книгу'" @click="uploadStore.openUpload">
         <IconPlus data-icon />
       </button>
 
-      <button class="base borderless" data-title="Заметки" :disabled="tips.length < 1">
+      <button class="base" :class="{outline: $route.name === 'tips', borderless: $route.name !== 'tips'}" @click="$router.push({name: 'tips'})" v-tooltip="'Заметки'" :disabled="tips.length < 1">
         <IconScribble data-icon />
       </button>
 
@@ -118,7 +113,7 @@ const pageLinks: PageLink[] = [
         <button
           class="base borderless"
           :class="{ active: isSettingsOpen }"
-          :data-title="isSettingsOpen ? undefined : 'Настройки'"
+          v-tooltip="isSettingsOpen ? undefined : 'Настройки'"
           @click="toggleSettings()"
         >
           <IconChevronUp v-if="isSettingsOpen" data-icon />
@@ -141,6 +136,11 @@ const pageLinks: PageLink[] = [
       </DropMenu>
     </template>
     <template #after>
+
+      <!-- <button class="base" v-tooltip="'Войти в аккаунт'">
+        <IconUser data-icon/>
+      </button> -->
+
       <div class="lastbook"></div>
     </template>
   </HeaderTab>
